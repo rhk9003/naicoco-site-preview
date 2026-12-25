@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-mode="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霧裡的鄰居｜奈可可（預覽）</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://rhk9003.github.io/naicoco-site-preview/a/share.jpg">
+<meta name="description" content="奈可可插畫個展《霧裡的鄰居》，畫的是北投與淡水線一帶的動物。">
+<meta property="og:title" content="霧裡的鄰居｜奈可可">
+<meta property="og:description" content="奈可可插畫個展《霧裡的鄰居》，畫的是北投與淡水線一帶的動物。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../a/icon.png">
+<link rel="apple-touch-icon" href="../../a/icon.png">
+<script>(function () {
+var d = document.documentElement;
+var FIXED = ['01-01', '02-28', '04-04', '04-05', '05-01', '09-28', '10-10', '10-25', '12-25'];
+var LUNAR = ['2027-02-04','2027-02-05','2027-02-08','2027-02-09','2027-02-10','2027-03-01','2027-04-06','2027-04-30','2027-06-09','2027-09-15','2027-10-11','2027-12-24','2027-12-31'];
+var NK = window.NK = {
+now: function (date) {
+var p = {};
+new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Taipei', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+.formatToParts(date || new Date()).forEach(function (x) { p[x.type] = x.value; });
+var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), h = Number(p.hour) % 24, md = p.month + '-' + p.day;
+var hm = (h < 10 ? '0' : '') + h + ':' + p.minute;
+var off = day === 0 || day === 6 || FIXED.indexOf(md) > -1 || LUNAR.indexOf(p.year + '-' + md) > -1;
+var word = off ? '放假' : h >= 9 && h < 18 ? '上班時間' : '下班時間';
+return {hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
+}
+};
+var m = location.hash === '#work' ? 'on' : location.hash === '#off' ? 'off' : '';
+try { m = m || sessionStorage.getItem('naicoco-mode') || ''; } catch (e) {}
+try { m = m || NK.now().mode; } catch (e) {}
+d.setAttribute('data-mode', m || 'off');
+d.className = 'js';
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../a/site.css?v=cd89764a">
+<link rel="stylesheet" href="../../a/review.css?v=a49ffb71">
+</head>
+<body class="fogpage">
+<a class="skip" href="#main">跳到內容</a>
+<header class="top"><a class="name" href="../../"><img src="../../a/logo.webp" width="511" height="270" alt="奈可可" decoding="async"></a><nav aria-label="主選單"><a href="../../events/"><span>活動</span></a><a href="../../sketch-map/"><span>寫生地圖</span></a><a href="../../works/" aria-current=page><span>作品</span></a><a href="../../about/"><span>關於</span></a></nav></header>
+<main id="main">
+<div class="in page" style="padding-bottom:0"><h1><img src="../../a/title-fog.webp" width="960" height="233" alt="霧裡的鄰居" decoding="async"></h1><p class="meta"><span class="l">插畫個展　2026.06.01－06.28</span><span class="l">心不懶喘息咖啡（北投概念館）</span></p></div>
+<div class="first"><section class="scene fogs">
+<div class="view v-fog"><picture><source media="(min-width:900px)" srcset="../../a/fog-full.jpg"><img src="../../a/fog-crop.jpg" width="1300" height="1136" alt="山羌、螃蟹、松鼠、小鳥與蝴蝶，沿著一條紅線站在霧裡的山坡上" loading=lazy decoding="async"></picture><picture class="veil" aria-hidden="true"><source media="(min-width:900px)" srcset="../../a/fog-full-veil.jpg"><img src="../../a/fog-crop-veil.jpg" width="650" height="568" alt="" loading=lazy decoding="async"></picture></div>
+<div class="in cap"><p class="lines only-s"><span class="l">在看不清楚的地方，</span><span class="l">我們開始學會感覺彼此。</span></p></div>
+</section></div>
+<div class="in"><div class="text"><p class="lines"><span class="l">霧讓世界變得模糊，也讓靠近變得更慢。</span><span class="l">當輪廓消失，顏色、聲音、氣味和足跡，</span><span class="l">反而變得清楚。</span></p><p class="lines"><span class="l">牠們不是很遙遠的野生動物，</span><span class="l">而是一直和我們</span><span class="l">生活在同一片地方的鄰居。</span></p></div><div class="sheets"><figure><img src="../../a/fog-4813.jpg" width="1000" height="911" alt="站在山坡上的山羌" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4827.jpg" width="1000" height="696" alt="一排站在樹枝上的藍鳥" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4828.jpg" width="1000" height="1412" alt="樹林裡的松鼠與貓" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4829.jpg" width="1000" height="717" alt="帳篷裡的兩隻鳥" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4804.jpg" width="1000" height="711" alt="在草叢間散步的山羌" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4832.jpg" width="1000" height="1440" alt="石頭間的螃蟹" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4831.jpg" width="1000" height="706" alt="飛過山丘的蝴蝶" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4812.jpg" width="1000" height="669" alt="橘色羽毛的鳥" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4808.jpg" width="1000" height="813" alt="從紙箱探出頭的貓" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4809.jpg" width="1000" height="789" alt="回頭看的貓" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4806.jpg" width="1000" height="811" alt="背對著你坐著的貓" loading=lazy decoding="async"></figure><figure><img src="../../a/fog-4833.jpg" width="1000" height="684" alt="開著紅花的山坡" loading=lazy decoding="async"></figure></div></div>
+<div style="height:30px"></div><div class="in next"><a class="go" href="../../works/">全部作品</a><a class="go" href="../../works/stickers/">LINE 貼圖</a></div>
+</main>
+<footer><div class="in"><p>奈可可　Naicoco</p><div class="soc"><a href="https://www.instagram.com/naicoco_life/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@naicoco_life" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/naicocogiliguala" target="_blank" rel="noopener">Facebook</a><a href="https://store.line.me/stickershop/author/136532/zh-Hant" target="_blank" rel="noopener">LINE 貼圖</a></div></div></footer>
+<script src="../../a/site.js?v=67bff619" defer></script>
+<script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25a", "pages": [["/", "首頁"], ["/events/", "活動"], ["/sketch-map/", "寫生地圖"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/works/stickers/", "LINE 貼圖"], ["/about/", "關於"]], "qs": [["首頁牆上這張畫，是你想要的那張嗎？", ["對", "想換一張"], "/", "想換哪一張？"], ["繪本最後兩頁做成可以切換，放在網站上可以嗎？", ["可以", "先不要", "想換別的方式"], "/works/bear/", "可以在這裡說明"], ["關於頁放你的照片，可以嗎？", ["可以", "想換一張", "不放"], "/about/", "可以在這裡說明"], ["愚老闆和浮游生物，要不要加幾句介紹？", ["不用", "要，我寫在這裡"], "/works/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"]]}</script>
+<script src="../../a/review.js?v=7cb28368" defer></script>
+</body>
+</html>

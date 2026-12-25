@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-mode="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE 貼圖｜奈可可（預覽）</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://rhk9003.github.io/naicoco-site-preview/a/share.jpg">
+<meta name="description" content="奈可可的 LINE 貼圖：愚老闆、浮游生物、西西醬、茄子鳥。">
+<meta property="og:title" content="LINE 貼圖｜奈可可">
+<meta property="og:description" content="奈可可的 LINE 貼圖：愚老闆、浮游生物、西西醬、茄子鳥。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../a/icon.png">
+<link rel="apple-touch-icon" href="../../a/icon.png">
+<script>(function () {
+var d = document.documentElement;
+var FIXED = ['01-01', '02-28', '04-04', '04-05', '05-01', '09-28', '10-10', '10-25', '12-25'];
+var LUNAR = ['2027-02-04','2027-02-05','2027-02-08','2027-02-09','2027-02-10','2027-03-01','2027-04-06','2027-04-30','2027-06-09','2027-09-15','2027-10-11','2027-12-24','2027-12-31'];
+var NK = window.NK = {
+now: function (date) {
+var p = {};
+new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Taipei', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+.formatToParts(date || new Date()).forEach(function (x) { p[x.type] = x.value; });
+var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), h = Number(p.hour) % 24, md = p.month + '-' + p.day;
+var hm = (h < 10 ? '0' : '') + h + ':' + p.minute;
+var off = day === 0 || day === 6 || FIXED.indexOf(md) > -1 || LUNAR.indexOf(p.year + '-' + md) > -1;
+var word = off ? '放假' : h >= 9 && h < 18 ? '上班時間' : '下班時間';
+return {hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
+}
+};
+var m = location.hash === '#work' ? 'on' : location.hash === '#off' ? 'off' : '';
+try { m = m || sessionStorage.getItem('naicoco-mode') || ''; } catch (e) {}
+try { m = m || NK.now().mode; } catch (e) {}
+d.setAttribute('data-mode', m || 'off');
+d.className = 'js';
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../a/site.css?v=cd89764a">
+<link rel="stylesheet" href="../../a/review.css?v=a49ffb71">
+</head>
+<body class="stickers">
+<a class="skip" href="#main">跳到內容</a>
+<header class="top"><a class="name" href="../../"><img src="../../a/logo.webp" width="511" height="270" alt="奈可可" decoding="async"></a><nav aria-label="主選單"><a href="../../events/"><span>活動</span></a><a href="../../sketch-map/"><span>寫生地圖</span></a><a href="../../works/" aria-current=page><span>作品</span></a><a href="../../about/"><span>關於</span></a></nav></header>
+<main id="main">
+<div class="in page" style="padding-bottom:0"><h1>LINE 貼圖</h1></div>
+<div class="in" style="padding-top:30px"><div style="max-width:560px"><div class="room"><p>愚老闆的浮游生物們</p><ol class="chat"><li class="boss"><span class=who>愚老闆</span><img src="../../a/s-552971702.webp" width="339" height="265" alt="愚老闆：看到請回收到" decoding="async"><time></time></li><li class="me"><img src="../../a/s-627165934.webp" width="319" height="293" alt="浮游生物：收到" decoding="async"><time></time></li><li class="boss"><span class=who>愚老闆</span><img src="../../a/s-552971691.webp" width="338" height="250" alt="愚老闆：效率呢" decoding="async"><time></time></li><li class="me"><img src="../../a/s-627165918.webp" width="296" height="283" alt="浮游生物：不要催" decoding="async"><time></time></li><li class="boss"><span class=who>愚老闆</span><img src="../../a/s-552971703.webp" width="323" height="264" alt="愚老闆：你只是一步棋" decoding="async"><time></time></li><li class="me"><img src="../../a/s-627165939.webp" width="280" height="257" alt="浮游生物：你說的都對" decoding="async"><time></time></li><li class="boss"><span class=who>愚老闆</span><img src="../../a/s-32399115.webp" width="311" height="261" alt="愚老闆：還要多久?" decoding="async"><time></time></li><li class="me"><img src="../../a/s-627165933.webp" width="247" height="302" alt="浮游生物：好想回家" decoding="async"><time></time></li><li class="me"><img src="../../a/s-627165944.webp" width="292" height="278" alt="浮游生物：我先走了" decoding="async"><time></time></li></ol><p class="leave"></p></div></div><div style="margin-top:72px"><ul class="sets"><li><img src="../../a/s-627165935.webp" width="310" height="273" alt="一隻寫著「心很累」的浮游生物" loading=lazy decoding="async"><div><b>愚老闆的浮游生物們</b><p><span class="l">浮游生物們內心滿滿的OS</span><span class="l">都跳出來啦！！！</span></p><a class="go" href="https://store.line.me/stickershop/product/24661407/zh-Hant" target="_blank" rel="noopener">LINE STORE</a></div></li><li><img src="../../a/s-552971691.webp" width="338" height="250" alt="寫著「效率呢」的愚老闆" loading=lazy decoding="async"><div><b>愚老闆又怎樣啪兔</b><p><span class="l">事隔多年重出江湖啦！</span></p><a class="go" href="https://store.line.me/stickershop/product/21650585/zh-Hant" target="_blank" rel="noopener">LINE STORE</a></div></li><li><img src="../../a/s-32399114.webp" width="342" height="301" alt="踩著滑板、寫著「快一點」的愚老闆" loading=lazy decoding="async"><div><b>愚老闆又怎樣(修改完畢版)</b><p><span class="l">千呼萬喚這次絕沒有白邊</span><span class="l">也沒錯字了哈哈哈哈哈</span></p><a class="go" href="https://store.line.me/stickershop/product/3111186/zh-Hant" target="_blank" rel="noopener">LINE STORE</a></div></li></ul></div><ul class="rows more" style="margin-top:56px"><li><b><a href="https://store.line.me/stickershop/product/20504826/zh-Hant" target="_blank" rel="noopener">西西醬的日常</a></b><small>LINE STORE</small></li><li><b><a href="https://store.line.me/stickershop/product/4716735/zh-Hant" target="_blank" rel="noopener">茄子鳥</a></b><small>LINE STORE</small></li></ul></div>
+<div style="height:60px"></div><div class="in next"><a class="go" href="../../works/">全部作品</a><a class="go" href="../../works/bear/">熊熊的一天</a></div>
+</main>
+<footer><div class="in"><p>奈可可　Naicoco</p><div class="soc"><a href="https://www.instagram.com/naicoco_life/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@naicoco_life" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/naicocogiliguala" target="_blank" rel="noopener">Facebook</a><a href="https://store.line.me/stickershop/author/136532/zh-Hant" target="_blank" rel="noopener">LINE 貼圖</a></div></div></footer>
+<script src="../../a/site.js?v=67bff619" defer></script>
+<script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25a", "pages": [["/", "首頁"], ["/events/", "活動"], ["/sketch-map/", "寫生地圖"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/works/stickers/", "LINE 貼圖"], ["/about/", "關於"]], "qs": [["首頁牆上這張畫，是你想要的那張嗎？", ["對", "想換一張"], "/", "想換哪一張？"], ["繪本最後兩頁做成可以切換，放在網站上可以嗎？", ["可以", "先不要", "想換別的方式"], "/works/bear/", "可以在這裡說明"], ["關於頁放你的照片，可以嗎？", ["可以", "想換一張", "不放"], "/about/", "可以在這裡說明"], ["愚老闆和浮游生物，要不要加幾句介紹？", ["不用", "要，我寫在這裡"], "/works/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"]]}</script>
+<script src="../../a/review.js?v=7cb28368" defer></script>
+</body>
+</html>
