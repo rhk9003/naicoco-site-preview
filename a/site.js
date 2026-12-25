@@ -28,7 +28,9 @@
   window.NK.setMode = (m, top = true) => {
     const apply = () => { root.dataset.mode = m; paintMode(); if (top) scrollTo(0, 0); kick(); };
     try { sessionStorage.setItem('naicoco-mode', m); } catch {}
-    if (document.startViewTransition && !calm) document.startViewTransition(apply); else apply();
+    if (!document.startViewTransition || calm) { apply(); return; }
+    const t = document.startViewTransition(apply), quiet = () => {};   // 動畫被打斷（換頁、視窗在背景）不算錯誤
+    t.ready.catch(quiet); t.finished.catch(quiet); t.updateCallbackDone.catch(quiet);
   };
   modeButtons.forEach(b => b.addEventListener('click', () => window.NK.setMode(b.dataset.modeSet)));
   paintMode();
