@@ -126,6 +126,16 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .sets p{font-size:14px;letter-spacing:.02em;line-height:1.8;color:var(--soft)}
 .sets a.go{margin-top:4px;font-size:14px;letter-spacing:.08em}
 
+/* 愚老闆與浮游生物是誰：手機上首頁先看聊天室、再看介紹；電腦上放在左邊那一欄 */
+.cast{display:grid;gap:26px}
+.cast li{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center}
+.cast img{width:112px}
+.cast h2{font-size:18px;font-weight:500;letter-spacing:.12em;line-height:1.7}
+.cast .lines{font-size:15px;letter-spacing:.06em;line-height:1.85}
+.office{display:grid}.office .lead{display:contents}
+.office .big{order:1}.office .room{order:2}.office .cast{order:3;margin-top:52px}
+.talk .cast{margin-bottom:40px}
+
 /* ── 內頁 ── */
 .page{padding-block:52px 40px}
 .page h1{font-size:27px;font-weight:300;letter-spacing:.2em;line-height:1.6}
@@ -263,7 +273,9 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .mail{font-size:19px}
 
   .office{padding-top:190px;display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:start}
-  .office .lead{position:sticky;top:120px}
+  .office .lead{display:block;position:sticky;top:90px}.office .cast{margin-top:64px}
+  .cast{gap:34px}.cast li{grid-template-columns:150px 1fr;gap:30px}.cast img{width:150px}.cast h2{font-size:21px}.cast .lines{font-size:17px}
+  .talk{display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:start}.talk .cast{position:sticky;top:90px;margin:0}
   .chat{gap:26px;padding:34px 30px 16px}.chat img{width:196px}.leave{padding:8px 30px 32px}
   .room>p:first-child{padding:16px 30px;font-size:16px}
   .sets{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:30px}
