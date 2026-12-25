@@ -171,17 +171,27 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .stops .by{font-size:14px;color:var(--soft);line-height:1.8;letter-spacing:.06em}
 .stops .lines{margin-top:10px}
 .stops .go{margin-top:8px;font-size:14px}
-.stops .out[hidden]{display:none}
-/* 有畫面的站：畫好的那張；按「戴上帽子」換成帽子攝影機拍的。疊的順序由下往上是影片、畫、帽簷 */
-.stops{container-type:inline-size}
-.stops .has{display:grid;gap:18px}
-.stops .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}.stops .ct .go{margin:0}
-.eye{position:relative;overflow:hidden;width:100%;max-width:360px}
-.eye img{width:100%}
-.eye[data-yt]{aspect-ratio:9/16;max-width:min(360px,calc((100svh - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
-.wide .eye[data-yt]{aspect-ratio:16/9;max-width:none}
-.eye[data-yt] img{position:absolute;z-index:1;inset:0;height:100%;max-width:none;object-fit:cover;transition:opacity .6s}
-.eye.mat{background:#f3f2ef}.eye.mat img{object-fit:contain;padding:8% 8% 13%}
+
+/* ── 帽子攝影機：首頁自己一塊，一次看一支，小圖換著看 ── */
+.hats .in{display:grid;gap:26px}
+.hats h2{font-size:23px;font-weight:300;letter-spacing:.14em;line-height:1.7}
+.hats .lead p{margin-top:10px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
+.pick{display:flex;gap:11px;margin:0 calc(var(--pad)*-1) 0 -5px;padding:5px var(--pad) 5px 5px;overflow-x:auto;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;width:76px;height:76px}
+.pick img{width:100%;height:100%;object-fit:cover}
+.pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.pick button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.take{display:grid;gap:18px}.take[hidden],.take .out[hidden]{display:none}
+.take .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}.take .out{font-size:14px}
+.what time{display:block;font-size:14px;letter-spacing:.06em;line-height:1.7;color:var(--soft);font-variant-numeric:tabular-nums}
+.what h3{font-size:19px;letter-spacing:.1em;line-height:1.7}
+.what .lines{margin-top:8px}
+/* 疊三層，由下往上是影片、畫、帽簷；按「戴上帽子」帽簷先蓋下來，抬起來就是影片 */
+.eye{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:9/16;max-width:min(360px,calc((100svh - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
+.wide .eye{aspect-ratio:16/9;max-width:none}
+.eye img{position:absolute;z-index:1;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .6s}
+.eye.mat{background:#f3f2ef}.eye.mat img{object-fit:contain;padding:6% 6% 9%}.wide .eye.mat img{padding:2.6% 3% 3.6%}
 .film{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .6s}
 .film>*{display:block;width:100%;height:100%;border:0}
 .brim{position:absolute;z-index:2;top:0;left:-14%;right:-14%;height:112%;border-radius:0 0 50% 50%/0 0 24% 24%;transform:translateY(calc(-100% - 60px));transition:transform .7s cubic-bezier(.5,0,.15,1);pointer-events:none;
@@ -191,9 +201,16 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .eye.on img{opacity:0;transition:none;pointer-events:none}   /* 讓開，才點得到播放器 */
 .eye.load .brim{transform:translateY(-15%);transition:transform .5s cubic-bezier(.45,0,.3,1);animation:nod 1s ease-in-out .55s infinite alternate}
 @keyframes nod{to{translate:0 -4%}}
-@container (min-width:540px){
-  .stops .has:not(.wide){grid-template:auto 1fr/minmax(0,1fr) 250px;gap:18px 30px}
-  .stops .has:not(.wide) .eye{grid-area:1/2/3/3}.stops .has:not(.wide) .ct{align-self:start}
+@media(min-width:760px){   /* 平板：左邊說明、小圖、標題與切換鈕，右邊是那一格畫面 */
+  .hats .in{grid-template:"lead eye" auto "pick eye" auto "what eye" 1fr "ct eye" auto/minmax(0,1fr) auto;gap:26px 8vw}
+  .hats .lead{grid-area:lead}.pick{grid-area:pick;flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:5px}
+  .take{display:contents}.take .what{grid-area:what;align-self:end}.take .ct{grid-area:ct}
+  .take .eye{grid-area:eye;align-self:start;width:min(430px,40vw,calc((100svh - 88px)*.5625));max-width:none}
+  .take.wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 300px))}.hats .in:has(>.wide) .pick{max-width:330px}
+}
+@media(min-width:1280px){   /* 電腦：畫在中間，標題與切換鈕貼在畫的右下角。只要有一支橫式影片，全部都用上面那種排法，換著看時小圖才不會跳位置 */
+  .hats .in:not(:has(>.wide)){grid-template:"lead eye ." auto "pick eye what" 1fr "pick eye ct" auto/minmax(0,1fr) auto 300px;gap:26px 44px}
+  .hats .in:not(:has(>.wide)) .pick{align-self:end}
 }
 
 /* 木框：從展場照取下來的真框，中間換成作品 */
@@ -292,6 +309,8 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .faces img{transform:scale(1.4)}[data-view=it] .faces img{transform:scale(1.16)}
   .v-fog{aspect-ratio:1900/1340;max-height:94vh;width:100%}.v-fog picture img{object-position:50% 0}
   .fogs .only-s{display:none}
+  .hats h2{font-size:30px}.hats .lead p{font-size:16px}.what h3{font-size:22px}
+  .pick button{width:96px;height:96px}.take.wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 384px))}
   .foot2{grid-template-columns:1.5fr 1fr;gap:96px;padding-block:140px 96px}
   .rows li{grid-template-columns:9em 1fr auto;padding:18px 0}.rows b{font-size:20px}.rows small{grid-column:3;font-size:15px}
   .mail{font-size:19px}

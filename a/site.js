@@ -1,4 +1,4 @@
-/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、戴上帽子、走近看 */
+/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、帽子攝影機、走近看 */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -69,10 +69,10 @@
     addEventListener('scroll', mark, {passive: true}); mark();
   }
 
-  // ── 戴上帽子：按了才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
+  // ── 帽子攝影機：按「戴上帽子」才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
   const eyes = $$('.eye[data-yt]');
   if (eyes.length) {
-    let api = null, last = null, turned = 0;   // last：最近戴上帽子的那一站。播放器只留它的，換一站就收掉前一個
+    let api = null, last = null, turned = 0;   // last：最近看的那一支。播放器只留它的，換一支就收掉前一個
     const youtube = () => api = api || new Promise((ok, no) => {
       if (window.YT && window.YT.Player) { ok(window.YT); return; }
       const s = document.createElement('script');
@@ -85,7 +85,7 @@
       let p = null, up = false, over = false, hushed = false, born = 0, t0 = 0, cover = 0, limit = 0, tick = 0;
       // 帽簷至少蓋滿一次再抬起來，露出影片
       const lift = () => { clearTimeout(limit); clearTimeout(cover); cover = setTimeout(() => { eye.classList.remove('load'); eye.classList.add('on'); }, Math.max(0, 600 - (Date.now() - t0))); };
-      const end = () => { const q = p; p = null; up = over = hushed = false; born = 0; if (q) setTimeout(() => { try { q.destroy(); } catch {} }, 700); };
+      const end = () => { const q = p; p = null; up = over = hushed = false; born = 0; if (q) setTimeout(() => { try { q.destroy(); } catch {} }, eye.offsetParent ? 700 : 0); };   // 還看得到就等畫疊上來再拆，已經收起來就馬上拆
       const me = {eye, on, off: () => look(box, 'pic'), quit: () => { me.off(); end(); }};
       const fail = () => { out.hidden = false; me.quit(); };   // 影片打不開：換回畫，多一個到 YouTube 看的連結
       const done = () => { over = true; me.off(); };
@@ -132,10 +132,10 @@
         clearTimeout(cover); clearTimeout(limit); clearInterval(tick);
         eye.classList.remove('load', 'on');
         if (film.contains(document.activeElement)) $('[data-view-set=hat]', box).focus({preventScroll: true});
-        setTimeout(() => { if (p && up && !on()) p.pauseVideo(); }, 620);   // 等畫疊上來再停，不然會閃過播放器的暫停圖示
+        setTimeout(() => { if (p && up && !on()) p.pauseVideo(); }, eye.offsetParent ? 620 : 0);   // 等畫疊上來再停，不然會閃過播放器的暫停圖示；整塊已經收起來就馬上停
       };
       box.addEventListener('look', () => { if (on()) wear(); else take(); });
-      // iPhone 只准在「按下去的當下」播有聲音的影片，所以滑到這一站就先把播放器準備好；其他瀏覽器按了才載入
+      // iPhone 只准在「按下去的當下」播有聲音的影片，所以滑到這裡就先把播放器準備好；其他瀏覽器按了才載入
       if (/Apple/.test(navigator.vendor)) {
         let stay = 0;
         new IntersectionObserver(es => {
@@ -144,11 +144,18 @@
         }, {threshold: .4}).observe(eye);
       }
     });
-    // 滑到看不見就拿下帽子、聲音停下來。全螢幕看片時轉手機也會動到畫面，那不算離開
+    // 小圖：換看另一次畫的。一次只出現一支，正在看的先收掉
+    const takes = $$('.take'), picks = $$('.pick button');
+    picks.forEach((b, i) => b.addEventListener('click', () => {
+      picks.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
+      takes.forEach((t, n) => { t.hidden = n !== i; });
+      if (last && last.eye !== eyes[i]) { last.quit(); last = null; }
+    }));
+    // 滑到看不見、或切到上班那一面，就拿下帽子、聲音停下來。全螢幕看片時轉手機也會動到畫面，那不算離開
     addEventListener('resize', () => { turned = Date.now(); });
     addEventListener('scroll', () => {
       if (!last || !last.on() || document.fullscreenElement || document.webkitFullscreenElement || Date.now() - turned < 900) return;
-      const r = last.eye.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) last.off();
+      const r = last.eye.getBoundingClientRect(); if (!r.height || r.bottom < 0 || r.top > innerHeight) last.off();
     }, {passive: true});
     addEventListener('pagehide', () => { if (last) last.off(); });
   }

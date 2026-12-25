@@ -28,7 +28,7 @@ var word = off ? '放假' : h >= 9 && h < 18 ? '上班時間' : '下班時間';
 return {hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
 }
 };
-var m = location.hash === '#work' ? 'on' : location.hash === '#off' ? 'off' : '';
+var m = location.hash === '#work' ? 'on' : location.hash === '#off' || location.hash === '#hat' ? 'off' : '';
 try { m = m || sessionStorage.getItem('naicoco-mode') || ''; } catch (e) {}
 try { m = m || NK.now().mode; } catch (e) {}
 d.setAttribute('data-mode', m || 'off');
@@ -37,7 +37,7 @@ d.className = 'js';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="a/site.css?v=079d27ee">
+<link rel="stylesheet" href="a/site.css?v=04bef04a">
 <link rel="stylesheet" href="a/review.css?v=0717e4e9">
 </head>
 <body class="home">
@@ -60,6 +60,7 @@ d.className = 'js';
 <div class="view v-fog"><picture><source media="(min-width:900px)" srcset="a/fog-full.jpg"><img src="a/fog-crop.jpg" width="1300" height="1136" alt="山羌、螃蟹、松鼠、小鳥與蝴蝶，沿著一條紅線站在霧裡的山坡上" loading=lazy decoding="async"></picture><picture class="veil" aria-hidden="true"><source media="(min-width:900px)" srcset="a/fog-full-veil.jpg"><img src="a/fog-crop-veil.jpg" width="650" height="568" alt="" loading=lazy decoding="async"></picture></div>
 <div class="in cap"><h2><img src="a/title-fog.webp" width="960" height="233" alt="霧裡的鄰居" loading=lazy decoding="async"></h2><p class="kind">色鉛筆、蠟筆</p><p class="lines only-s"><span class="l">在看不清楚的地方，</span><span class="l">我們開始學會感覺彼此。</span></p><a class="go" href="works/fog/">看作品</a></div>
 </section>
+
 <section class="in foot2"><div><h2 class="sec">最近</h2><ul class="rows"><li><time>2027.01</time><b>東引島駐村</b></li><li><time>2027.03</time><b>奈可可創作個展</b></li><li><time>2026.12.15</time><b><a href="sketch-map/">寫生地圖</a></b><small>大安森林公園</small></li></ul><a class="go" href="events/" style="margin-top:14px">全部活動</a></div>
 <div><h2 class="sec">合作聯繫</h2><p class="mail"><a href="mailto:naicocoslife@gmail.com">naicocoslife@gmail.com</a></p><div class="soc"><a href="https://www.instagram.com/naicoco_life/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@naicoco_life" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/naicocogiliguala" target="_blank" rel="noopener">Facebook</a></div></div></section>
 <div class="in turn"><button type="button" class="btn" data-mode-set="on">回去上班</button></div>
@@ -72,8 +73,8 @@ d.className = 'js';
 </div>
 </main>
 <footer><div class="in"><p>奈可可　Naicoco</p></div></footer>
-<script src="a/site.js?v=d77d4aa6" defer></script>
+<script src="a/site.js?v=29210a73" defer></script>
 <script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25a", "pages": [["/", "首頁"], ["/events/", "活動"], ["/sketch-map/", "寫生地圖"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/works/stickers/", "LINE 貼圖"], ["/about/", "關於"]], "qs": [["首頁牆上這張畫，是你想要的那張嗎？", ["對", "想換一張"], "/", "照片不在手邊，寫是哪一張也可以", "phero-phone@/"], ["繪本最後兩頁做成可以切換，放在網站上可以嗎？", ["可以", "先不要", "想換別的方式"], "/works/bear/", "可以在這裡說明"], ["關於頁放你的照片，可以嗎？", ["可以", "想換一張", "不放"], "/about/", "可以在這裡說明", "pher@/about/"], ["愚老闆和浮游生物的介紹，這樣寫可以嗎？", ["可以", "想改", "先不要放"], "/works/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"]]}</script>
-<script src="a/review.js?v=0a81d1d9" defer></script>
+<script src="a/review.js?v=fa98b4eb" defer></script>
 </body>
 </html>

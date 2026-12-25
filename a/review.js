@@ -27,7 +27,7 @@
   const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const blocks = $$(SEL.split(',').map(s => 'main ' + s).join(',')).filter(e => !e.closest(NO) && !$(SEL, e) && textOf(e));
   for (const e of blocks) { e._o = textOf(e); e._h = e.innerHTML; e.dataset.rv = 't' + hash(e._o); }
-  const pics = $$('main img:not(.wood)').filter(i => !i.closest('.veil,#zoom,.map') && i.getAttribute('src'));
+  const pics = $$('main img:not(.wood)').filter(i => !i.closest('.veil,#zoom,.map,.pick') && i.getAttribute('src'));
   const dup = {};   // 編號帶頁名：同一張圖用在兩頁時各換各的
   for (const i of pics) { const id = 'p' + i.getAttribute('src').split('/').pop().replace(/\.\w+$/, '') + '@' + page[0]; dup[id] = (dup[id] || 0) + 1; i.dataset.rvi = id + (dup[id] > 1 ? '#' + dup[id] : ''); }
   for (const [id, i] of Object.entries(st.items)) if (i.k === '圖' && !id.includes('@')) { delete st.items[id]; st.items[id + '@' + i.path] = i; }   // 舊草稿的編號沒有頁名
@@ -75,6 +75,7 @@
       e._p = c; e.classList.toggle('rv-c', !!c); e.classList.toggle('rv-n', !!(i && !c && i.note));
     }
     for (const p of pics) { const id = p.dataset.rvi, i = st.items[id], s = shots.get(id); (p.closest('.fr') || p).classList.toggle('rv-n', !!i); wear(p, i && i.pic && s ? s.url : ''); }
+    for (const b of $$('.pick button')) wear($('img', b), $('#' + b.getAttribute('aria-controls') + ' [data-rvi]')._u || '');   // 帽子攝影機的小圖跟著大圖換
   };
   const photos = () => list().filter(([, i]) => i.pic).sort((a, b) => a[1].t - b[1].t);
   const ready = Promise.all(photos().map(([id]) => db(s => s.get(dbKey(id))).then(v => { if (v) hold(id, new Blob([v.b], {type: v.t})); }).catch(() => {}))).then(paint);
@@ -221,7 +222,7 @@
   // ── 修改模式的點擊：攔在最前面；換視角、上班下班的鈕照常能按，才改得到另一面
   addEventListener('click', e => {
     if (!on || root.contains(e.target) || !e.target.closest) return;
-    if (e.target.closest('[data-view-set],[data-mode-set],.eye:is(.load,.on)')) return;   // 正在放影片的那一格也不攔
+    if (e.target.closest('[data-view-set],[data-mode-set],.pick,.eye:is(.load,.on)')) return;   // 換看另一支的小圖、正在放影片的那一格也不攔
     if (!e.target.closest('main')) return;
     const t = e.target.closest('[data-rv]');
     let p = e.detail && document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset.rvi && clear(x)) || e.target.closest('[data-rvi]');
@@ -235,6 +236,7 @@
     const e = id && $(`[data-rv="${CSS.escape(id)}"],[data-rvi="${CSS.escape(id)}"]`); if (!e) return;
     const side = e.closest('.side-on') ? 'on' : e.closest('.side-off') ? 'off' : '';   // 在首頁的另一面就先切過去
     if (side && window.NK.setMode) window.NK.setMode(side, false);
+    const take = e.closest('.take[hidden]'); if (take) $(`.pick [aria-controls="${take.id}"]`).click();   // 帽子攝影機的另一支就先換過去
     const box = e.closest('[data-view]'), other = box && !clear(e) && $('[data-view-set][aria-pressed=false]', box); if (other) other.click();   // 在另一個視角就先換過去
     setTimeout(() => { e.scrollIntoView({block: 'center'}); if (swap) { setOn(true); editPic(e, true); return; } e.classList.add('rv-at'); setTimeout(() => e.classList.remove('rv-at'), 2600); }, 450);
   };
