@@ -31,6 +31,8 @@
 #rv .q{border-top:1px solid #d5d8df;padding-top:14px;display:grid;gap:9px}
 #rv .e{color:#a3261b;font-weight:500;flex-basis:100%}#rv .okk{color:#2f6f67;font-weight:500}#rv .okk:empty{display:none}
 #rv img.th{width:100%;max-height:200px;object-fit:contain;background:#f2f3f5}
+/* 這一輪改好的地方，點了帶過去 */
+#rv .nw{display:grid;gap:8px}#rv .nw button{display:grid;gap:1px;text-align:left;padding:10px 14px;line-height:1.6}#rv .nw small{font-size:14px;color:#5b6174}
 /* 換照片 */
 #rv .up{display:grid;gap:10px;background:#f2f3f5;padding:14px}
 #rv .fl{position:relative;display:grid;place-items:center;min-height:52px;border:1px solid #1b2442;background:#fff;cursor:pointer;overflow:hidden}#rv .fl.k{background:#1b2442;color:#fff}
@@ -39,7 +41,7 @@
 #rv .sf small{display:block;font-weight:400;font-size:14px;color:#5b6174;overflow-wrap:anywhere}
 .v-fog:has(.rv-new) .veil{display:none}
 /* 下面的工具列會蓋到頁面，留出位置 */
-body.rv{padding-bottom:66px}body.rv [data-rv]{scroll-margin-top:70px}body.rv .hero{height:calc(100vh - 66px);height:calc(100svh - 66px)}
+body.rv{padding-bottom:66px}body.rv [data-rv]{scroll-margin-top:70px}body.rv{--bar:66px}
 /* 修改模式：可以改的字畫虛線，可以換的圖標「換圖」 */
 body.rv-on [data-rv]{cursor:pointer;outline:1px dashed #c9604a99;outline-offset:4px}
 body.rv-on [data-rvi],body.rv-on .fr{cursor:pointer}

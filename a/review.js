@@ -22,7 +22,7 @@
   };
 
   // ── 找出可以改的字與圖
-  const SEL = 'h1,h2,h3,p,b,small,time,a.go,.label span,.tag .l', NO = '.chat,.leave,.sw,.btn,.map,#zoom';
+  const SEL = 'h1,h2,h3,p,b,small,time,a.go,.tag .l', NO = '.chat,.leave,.sw,.btn,.map,#zoom';
   const textOf = e => { const c = e.cloneNode(true); $$('br', c).forEach(x => x.replaceWith('\n')); $$('.l', c).forEach(x => x.append('\n')); return c.textContent.split('\n').map(s => s.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n'); };
   const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const blocks = $$(SEL.split(',').map(s => 'main ' + s).join(',')).filter(e => !e.closest(NO) && !$(SEL, e) && textOf(e));
@@ -148,12 +148,14 @@
   const shotLine = (id, t, sub) => el('div', {class: 'sf'}, shots.has(id) ? el('img', {src: shots.get(id).url, alt: ''}) : el('i'), el('span', {}, t, el('small', {}, sub)));
 
   // ── 換頁與清單
-  const url = (p, id) => C.base + p + (id ? '#rv=' + id : '');
+  const url = (p, id) => C.base + p + (id ? '#rv=' + encodeURIComponent(id) : '');
   const go = (path, id) => { if (path === page[0]) { close(); jump(id); } else location.href = url(path, id); };
+  // 這一輪照她說的改好的地方（build.py 的 NEWS）：點了直接帶過去看
+  const news = () => el('div', {class: 'nw'}, ...C.news.map(([t, path, at]) => el('button', {on: {click: () => { st.intro = 1; save(); go(path, at); }}}, el('small', {}, C.pages.find(p => p[0] === path)[1]), t)));
   const showList = () => {
     const n = list().length, g = el('div', {class: 'pg'});
     for (const p of C.pages) { const m = list().filter(([, i]) => i.path === p[0]).length; g.append(el('a', {href: url(p[0]), class: st.seen[p[0]] ? 'ok' : null, 'aria-current': p === page ? 'page' : null}, p[1], el('small', {}, m ? `改了 ${m} 處` : st.seen[p[0]] ? '看過了' : '還沒看'))); }
-    open('換頁', [g, n ? el('h4', {}, `改了 ${n} 處`) : el('p', {class: 'm'}, '還沒有修改。打開左下角的開關，再點網頁上的字或圖。'),
+    open('換頁', [g, C.news.length ? el('h4', {}, '這次改好的') : null, C.news.length ? news() : null, n ? el('h4', {}, `改了 ${n} 處`) : el('p', {class: 'm'}, '還沒有修改。打開左下角的開關，再點網頁上的字或圖。'),
       ...list().sort((a, b) => a[1].t - b[1].t).map(([id, i]) => el('div', {class: 'it'}, el('span', {class: 'm'}, i.page + '　' + i.k), el('del', {}, i.orig), i.pic ? shotLine(id, '換成這張', i.pic) : i.now !== i.orig && (i.now || i.k === '文字') ? el('ins', {}, i.now || '（刪掉這段）') : null, i.note ? el('span', {}, '說明：' + i.note) : null,
         el('div', {class: 'row'}, el('button', {on: {click: () => go(i.path, id)}}, '去看這裡'), el('button', {class: 't', on: {click: () => { drop(id); save(); paint(); showList(); }}}, '不改了'))))]);
   };
@@ -233,7 +235,7 @@
   }, true);
   addEventListener('scroll', () => { if (!st.seen[page[0]] && scrollY + innerHeight > document.documentElement.scrollHeight * .72) { st.seen[page[0]] = 1; save(); } }, {passive: true});
   const jump = (id, swap) => {
-    const e = id && $(`[data-rv="${CSS.escape(id)}"],[data-rvi="${CSS.escape(id)}"]`); if (!e) return;
+    const e = id && $(/^\./.test(id) ? id : `[data-rv="${CSS.escape(id)}"],[data-rvi="${CSS.escape(id)}"]`); if (!e) return;
     const side = e.closest('.side-on') ? 'on' : e.closest('.side-off') ? 'off' : '';   // 在首頁的另一面就先切過去
     if (side && window.NK.setMode) window.NK.setMode(side, false);
     const take = e.closest('.take[hidden]'); if (take) $(`.pick [aria-controls="${take.id}"]`).click();   // 帽子攝影機的另一支就先換過去
@@ -250,7 +252,9 @@
   addEventListener('storage', e => { if (e.key === KEY) { st = read(); paint(); bar(); } });
   if (!st.intro) {
     const start = v => () => { st.intro = 1; save(); close(); setOn(v); };
-    open('奈可可的網站', [el('p', {}, `這是你網站的樣子，共 ${C.pages.length} 頁。想改哪裡，直接點那裡：`), el('p', {}, '點文字：直接改，馬上看到結果'), el('p', {}, '點畫或照片：選一張換上去，或說不要放'), el('p', {}, '看完按右下角「傳給 Dennis」'),
+    if (C.news.length) open('改好了，再看一次', [el('p', {}, `你說的 ${C.news.length} 個地方都改好了，點一下就帶你過去。`), news(), el('p', {class: 'm'}, '還想改的，一樣直接點網頁上的字或圖。看完按右下角「傳給 Dennis」。'),
+      el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '從頭看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true});
+    else open('奈可可的網站', [el('p', {}, `這是你網站的樣子，共 ${C.pages.length} 頁。想改哪裡，直接點那裡：`), el('p', {}, '點文字：直接改，馬上看到結果'), el('p', {}, '點畫或照片：選一張換上去，或說不要放'), el('p', {}, '看完按右下角「傳給 Dennis」'),
       el('p', {class: 'm'}, '首頁有兩面，右上角可以切換上班和下班。'), el('p', {class: 'm'}, '改到一半可以先離開，用同一支手機或電腦回來會接著改。'),
       el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '先看看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true});
   }
