@@ -1,4 +1,4 @@
-/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、走近看 */
+/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、戴上帽子、走近看 */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,13 +40,13 @@
   addEventListener('pageshow', paintMode);
 
   // ── 換視角
-  $$('[data-view]').forEach(box => {
-    const bs = $$('[data-view-set]', box);
-    bs.forEach(b => b.addEventListener('click', () => {
-      box.dataset.view = b.dataset.viewSet;
-      bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    }));
-  });
+  const look = (box, v) => {
+    if (box.dataset.view === v) return;
+    box.dataset.view = v;
+    $$('[data-view-set]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.viewSet === v)));
+    box.dispatchEvent(new Event('look'));
+  };
+  $$('[data-view-set]').forEach(b => b.addEventListener('click', () => look(b.closest('[data-view]'), b.dataset.viewSet)));
 
   // ── 霧：畫面在動的時候起霧，停下來約半秒後慢慢散開
   if ($('.v-fog') && !calm) {
@@ -61,11 +61,96 @@
   if (stops.length) {
     const pins = $$('.pin');
     const mark = () => {
-      const y = innerHeight * .42; let i = 0;
+      // 快到底時把判斷的線往下移，最後幾站才輪得到
+      const y = innerHeight * .42 + Math.max(0, innerHeight * .5 - (document.documentElement.scrollHeight - innerHeight - scrollY)); let i = 0;
       stops.forEach((s, n) => { if (s.getBoundingClientRect().top < y) i = n; });
       pins.forEach(p => p.classList.toggle('now', p.dataset.stops.split(',').includes(String(i))));
     };
     addEventListener('scroll', mark, {passive: true}); mark();
+  }
+
+  // ── 戴上帽子：按了才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
+  const eyes = $$('.eye[data-yt]');
+  if (eyes.length) {
+    let api = null, last = null, turned = 0;   // last：最近戴上帽子的那一站。播放器只留它的，換一站就收掉前一個
+    const youtube = () => api = api || new Promise((ok, no) => {
+      if (window.YT && window.YT.Player) { ok(window.YT); return; }
+      const s = document.createElement('script');
+      window.onYouTubeIframeAPIReady = () => ok(window.YT);
+      s.onerror = () => { api = null; s.remove(); no(new Error('YouTube')); };
+      s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+    });
+    eyes.forEach(eye => {
+      const box = eye.closest('[data-view]'), film = $('.film', eye), out = $('.out', box), on = () => box.dataset.view === 'hat';
+      let p = null, up = false, over = false, hushed = false, born = 0, t0 = 0, cover = 0, limit = 0, tick = 0;
+      // 帽簷至少蓋滿一次再抬起來，露出影片
+      const lift = () => { clearTimeout(limit); clearTimeout(cover); cover = setTimeout(() => { eye.classList.remove('load'); eye.classList.add('on'); }, Math.max(0, 600 - (Date.now() - t0))); };
+      const end = () => { const q = p; p = null; up = over = hushed = false; born = 0; if (q) setTimeout(() => { try { q.destroy(); } catch {} }, 700); };
+      const me = {eye, on, off: () => look(box, 'pic'), quit: () => { me.off(); end(); }};
+      const fail = () => { out.hidden = false; me.quit(); };   // 影片打不開：換回畫，多一個到 YouTube 看的連結
+      const done = () => { over = true; me.off(); };
+      const near = () => { const d = p && Date.now() - t0 > 1200 && p.getDuration(); if (d && d - p.getCurrentTime() < .8) done(); };   // 最後一秒疊化回畫，趕在 YouTube 的推薦影片出現之前
+      const state = n => {
+        clearInterval(tick); if (!p) return;
+        if (!on()) { if (n === 1) p.pauseVideo(); return; }
+        if (n === 1) { lift(); tick = setInterval(near, 150); }
+        if (n === 0) done();
+      };
+      // 手機不准有聲音的自己播時，先靜音播；還是不行就抬起帽簷，讓人按播放鍵
+      const ask = () => { if (p && up) { hushed = false; p.unMute(); } lift(); };
+      const hush = () => { if (!p || !on()) return; if (hushed) { ask(); return; } hushed = true; p.mute(); p.playVideo(); clearTimeout(limit); limit = setTimeout(ask, 2000); };
+      const play = () => {
+        if (over) { over = false; p.seekTo(0, true); }
+        p.playVideo(); if (p.getPlayerState() === 1) { state(1); return; }
+        clearTimeout(limit); limit = setTimeout(() => { if (p && p.getPlayerState() === 3) limit = setTimeout(lift, 4000); else hush(); }, 2500);   // 還在載就多等一下
+      };
+      // 建播放器；born 用來認，等的時候被收掉就不建了
+      const make = () => {
+        if (born) return; const n = born = Date.now();
+        youtube().then(YT => {
+          if (born !== n) return;
+          const slot = document.createElement('div'); film.replaceChildren(slot);
+          const q = p = new YT.Player(slot, {
+            host: 'https://www.youtube-nocookie.com', videoId: eye.dataset.yt, width: '100%', height: '100%', playerVars: {playsinline: 1, rel: 0, hl: 'zh-TW'},
+            events: {
+              onReady: () => { if (p !== q) return; up = true; q.getIframe().title = eye.dataset.title; if (on()) play(); },
+              onStateChange: e => { if (p === q) state(e.data); }, onAutoplayBlocked: () => { if (p === q) hush(); }, onError: () => { if (p === q) fail(); }
+            }
+          });
+        }, () => { if (born === n) { born = 0; if (on()) fail(); } });
+      };
+      const wear = () => {
+        if (last && last !== me) last.quit();
+        last = me; t0 = Date.now(); eye.classList.add('load'); out.hidden = true;
+        // 影片和切換鈕都要在畫面裡
+        const a = eye.getBoundingClientRect(), b = $('.sw', box).getBoundingClientRect(), top = Math.min(a.top, b.top) - 8, low = Math.max(a.bottom, b.bottom) + 8 - innerHeight, by = top < 0 ? top : low > 0 ? Math.min(low, top) : 0;
+        if (by) scrollBy({top: by, behavior: calm ? 'auto' : 'smooth'});
+        clearTimeout(limit); limit = setTimeout(fail, 12000);
+        if (up) { if (hushed) { hushed = false; p.unMute(); } play(); } else make();   // 上次是靜音播的，這次是人按的，聲音打開
+      };
+      const take = () => {
+        clearTimeout(cover); clearTimeout(limit); clearInterval(tick);
+        eye.classList.remove('load', 'on');
+        if (film.contains(document.activeElement)) $('[data-view-set=hat]', box).focus({preventScroll: true});
+        setTimeout(() => { if (p && up && !on()) p.pauseVideo(); }, 620);   // 等畫疊上來再停，不然會閃過播放器的暫停圖示
+      };
+      box.addEventListener('look', () => { if (on()) wear(); else take(); });
+      // iPhone 只准在「按下去的當下」播有聲音的影片，所以滑到這一站就先把播放器準備好；其他瀏覽器按了才載入
+      if (/Apple/.test(navigator.vendor)) {
+        let stay = 0;
+        new IntersectionObserver(es => {
+          clearTimeout(stay); if (!es[es.length - 1].isIntersecting) return;
+          stay = setTimeout(() => { if (last && last !== me) { if (last.on()) return; last.quit(); } last = me; make(); }, 400);
+        }, {threshold: .4}).observe(eye);
+      }
+    });
+    // 滑到看不見就拿下帽子、聲音停下來。全螢幕看片時轉手機也會動到畫面，那不算離開
+    addEventListener('resize', () => { turned = Date.now(); });
+    addEventListener('scroll', () => {
+      if (!last || !last.on() || document.fullscreenElement || document.webkitFullscreenElement || Date.now() - turned < 900) return;
+      const r = last.eye.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) last.off();
+    }, {passive: true});
+    addEventListener('pagehide', () => { if (last) last.off(); });
   }
 
   // ── 走近看：點牆上的畫，拿掉框放大

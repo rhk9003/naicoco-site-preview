@@ -162,7 +162,7 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .pin{position:absolute;width:0;height:0}
 .pin::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);transition:transform .35s}
 .pin span{position:absolute;left:14px;top:-13px;white-space:nowrap;font-size:14px;letter-spacing:.06em;line-height:26px}
-.pin.u span{left:auto;right:-26px;top:16px}.pin.d span{left:-10px;top:12px}
+.pin.u span{left:auto;right:-26px;top:17px;line-height:1.5;text-align:right}.pin.d span{left:-10px;top:12px}.pin.l span{left:auto;right:-8px;top:12px}
 .pin.now::before{transform:scale(1.9)}.pin.now span{font-weight:500}
 .stops li{padding:22px 0 24px;border-top:1px solid var(--line)}
 .stops li:first-child{border-top-color:var(--ink)}
@@ -171,6 +171,30 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .stops .by{font-size:14px;color:var(--soft);line-height:1.8;letter-spacing:.06em}
 .stops .lines{margin-top:10px}
 .stops .go{margin-top:8px;font-size:14px}
+.stops .out[hidden]{display:none}
+/* 有畫面的站：畫好的那張；按「戴上帽子」換成帽子攝影機拍的。疊的順序由下往上是影片、畫、帽簷 */
+.stops{container-type:inline-size}
+.stops .has{display:grid;gap:18px}
+.stops .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}.stops .ct .go{margin:0}
+.eye{position:relative;overflow:hidden;width:100%;max-width:360px}
+.eye img{width:100%}
+.eye[data-yt]{aspect-ratio:9/16;max-width:min(360px,calc((100svh - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
+.wide .eye[data-yt]{aspect-ratio:16/9;max-width:none}
+.eye[data-yt] img{position:absolute;z-index:1;inset:0;height:100%;max-width:none;object-fit:cover;transition:opacity .6s}
+.eye.mat{background:#f3f2ef}.eye.mat img{object-fit:contain;padding:8% 8% 13%}
+.film{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .6s}
+.film>*{display:block;width:100%;height:100%;border:0}
+.brim{position:absolute;z-index:2;top:0;left:-14%;right:-14%;height:112%;border-radius:0 0 50% 50%/0 0 24% 24%;transform:translateY(calc(-100% - 60px));transition:transform .7s cubic-bezier(.5,0,.15,1);pointer-events:none;
+  background:repeating-linear-gradient(52deg,#ffffff0d 0 1px,#0000 1px 3px),var(--ink);box-shadow:0 12px 24px -4px #10162c80}
+.brim::after{content:"";position:absolute;inset:0 2.6% 10px;border:1.5px dashed #ffffff5e;border-top:0;border-radius:inherit}
+.eye.load .film,.eye.on .film{visibility:visible;transition:none}
+.eye.on img{opacity:0;transition:none;pointer-events:none}   /* 讓開，才點得到播放器 */
+.eye.load .brim{transform:translateY(-15%);transition:transform .5s cubic-bezier(.45,0,.3,1);animation:nod 1s ease-in-out .55s infinite alternate}
+@keyframes nod{to{translate:0 -4%}}
+@container (min-width:540px){
+  .stops .has:not(.wide){grid-template:auto 1fr/minmax(0,1fr) 250px;gap:18px 30px}
+  .stops .has:not(.wide) .eye{grid-area:1/2/3/3}.stops .has:not(.wide) .ct{align-self:start}
+}
 
 /* 木框：從展場照取下來的真框，中間換成作品 */
 .fr{position:relative;display:block;width:100%;aspect-ratio:1;text-align:left}
@@ -311,4 +335,4 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .me2 .txt{order:-1}.self{font-size:22px;font-weight:300}
 }
 @media(min-width:900px) and (hover:hover){button.fr:hover{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.brim{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}

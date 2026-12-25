@@ -221,7 +221,7 @@
   // ── 修改模式的點擊：攔在最前面；換視角、上班下班的鈕照常能按，才改得到另一面
   addEventListener('click', e => {
     if (!on || root.contains(e.target) || !e.target.closest) return;
-    if (e.target.closest('[data-view-set],[data-mode-set]')) return;
+    if (e.target.closest('[data-view-set],[data-mode-set],.eye:is(.load,.on)')) return;   // 正在放影片的那一格也不攔
     if (!e.target.closest('main')) return;
     const t = e.target.closest('[data-rv]');
     let p = e.detail && document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset.rvi && clear(x)) || e.target.closest('[data-rvi]');

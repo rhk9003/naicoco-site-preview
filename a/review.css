@@ -45,7 +45,7 @@ body.rv-on [data-rv]{cursor:pointer;outline:1px dashed #c9604a99;outline-offset:
 body.rv-on [data-rvi],body.rv-on .fr{cursor:pointer}
 body.rv-on :is(li,h1,h2,a)>img[data-rvi]{outline:1px dashed #c9604a99;outline-offset:3px}
 body.rv-on :is(.book,.spread,.ev li,.sheets figure,.me2 figure){position:relative}
-body.rv-on :is(.hero,.view,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure)::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
+body.rv-on :is(.hero,.view,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure,.eye:not(.load,.on))::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
 body.rv-on .fr::after{right:0;bottom:0}body.rv-on .ev li:has(img)::after{bottom:32px}
 @media(min-width:600px){body.rv-on .ev li:has(img)::after{bottom:auto;top:36px}}
 [data-rv].rv-c{background:#ffe08a!important;color:#191616!important;outline:2px solid #c9604a!important;outline-offset:3px}
