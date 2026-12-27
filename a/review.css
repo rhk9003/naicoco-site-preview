@@ -14,7 +14,7 @@
 #rv .bar .g{margin-left:auto}
 #rv .pn{position:fixed;z-index:70;inset:auto 0 0;max-height:86vh;max-height:86svh;overflow:auto;background:#fff;box-shadow:0 -10px 50px #00000040;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
 #rv .sh{position:fixed;inset:0;z-index:65;background:#0000005c}
-#rv h4{margin:0;font:600 20px/1.5 inherit;font-family:inherit}#rv p{margin:0}#rv .m{color:#5b6174;font-size:15px}
+#rv h4{margin:0;font:600 20px/1.5 inherit;font-family:inherit}#rv p{margin:0;text-wrap:pretty}#rv .m{color:#5b6174;font-size:15px}
 #rv .hd{display:flex;justify-content:space-between;align-items:center;gap:14px}
 #rv .x{border:0;min-height:40px;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:4px;flex:none;background:none}
 #rv textarea,#rv input[type=text]{width:100%;font:inherit;font-size:17px;line-height:1.7;border:1.5px solid #9297a8;border-radius:0;padding:11px 13px;background:#fff;color:inherit;appearance:none;-webkit-appearance:none}
@@ -32,7 +32,10 @@
 #rv .e{color:#a3261b;font-weight:500;flex-basis:100%}#rv .okk{color:#2f6f67;font-weight:500}#rv .okk:empty{display:none}
 #rv img.th{width:100%;max-height:200px;object-fit:contain;background:#f2f3f5}
 /* 這一輪改好的地方，點了帶過去 */
-#rv .nw{display:grid;gap:8px}#rv .nw button{display:grid;gap:1px;text-align:left;padding:10px 14px;line-height:1.6}#rv .nw small{font-size:14px;color:#5b6174}
+#rv .nw{display:grid}#rv .nw button{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;text-align:left;padding:10px 12px;line-height:1.6}#rv .nw button+button{border-top-color:#d5d8df}#rv .nw button:not(:last-child){border-bottom:0}#rv .nw small{font-size:14px;color:#5b6174}
+/* 帽子攝影機的範本標示 */
+.smp{width:fit-content;max-width:100%;margin-top:22px;padding:13px 16px 14px;background:#f2f3f5;color:#1b2442;font:400 15px/1.8 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em}
+.smp i{display:table;margin-bottom:7px;padding:2px 11px;background:#a8432f;color:#fff;font-style:normal;font-weight:500;font-size:14px;line-height:1.7;letter-spacing:.08em}.smp span{display:block}
 /* 換照片 */
 #rv .up{display:grid;gap:10px;background:#f2f3f5;padding:14px}
 #rv .fl{position:relative;display:grid;place-items:center;min-height:52px;border:1px solid #1b2442;background:#fff;cursor:pointer;overflow:hidden}#rv .fl.k{background:#1b2442;color:#fff}

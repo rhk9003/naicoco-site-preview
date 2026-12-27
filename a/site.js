@@ -122,8 +122,8 @@
       const wear = () => {
         if (last && last !== me) last.quit();
         last = me; t0 = Date.now(); eye.classList.add('load'); out.hidden = true;
-        // 影片和切換鈕都要在畫面裡
-        const a = eye.getBoundingClientRect(), b = $('.sw', box).getBoundingClientRect(), top = Math.min(a.top, b.top) - 8, low = Math.max(a.bottom, b.bottom) + 8 - innerHeight, by = top < 0 ? top : low > 0 ? Math.min(low, top) : 0;
+        // 影片和切換鈕都要在畫面裡（bar：預覽版下面那條工具列，正式版沒有）
+        const a = eye.getBoundingClientRect(), b = $('.sw', box).getBoundingClientRect(), top = Math.min(a.top, b.top) - 8, bar = parseFloat(getComputedStyle(document.body).getPropertyValue('--bar')) || 0, low = Math.max(a.bottom, b.bottom) + 8 + bar - innerHeight, by = top < 0 ? top : low > 0 ? Math.min(low, top) : 0;
         if (by) scrollBy({top: by, behavior: calm ? 'auto' : 'smooth'});
         clearTimeout(limit); limit = setTimeout(fail, 12000);
         if (up) { if (hushed) { hushed = false; p.unMute(); } play(); } else make();   // 上次是靜音播的，這次是人按的，聲音打開

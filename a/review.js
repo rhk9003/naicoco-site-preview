@@ -150,12 +150,13 @@
   // ── 換頁與清單
   const url = (p, id) => C.base + p + (id ? '#rv=' + encodeURIComponent(id) : '');
   const go = (path, id) => { if (path === page[0]) { close(); jump(id); } else location.href = url(path, id); };
-  // 這一輪照她說的改好的地方（build.py 的 NEWS）：點了直接帶過去看
-  const news = () => el('div', {class: 'nw'}, ...C.news.map(([t, path, at]) => el('button', {on: {click: () => { st.intro = 1; save(); go(path, at); }}}, el('small', {}, C.pages.find(p => p[0] === path)[1]), t)));
+  // 這一輪照她說的改好的地方、另外多放的東西（build.py 的 NEWS、MORE）：點了直接帶過去看。seen：這份清單的記號，清單有變就再列一次，草稿不動
+  const seen = C.news.length + C.more.length ? hash(JSON.stringify([C.news, C.more])) : 1, met = () => { if (st.intro !== seen) { st.intro = seen; save(); } };
+  const news = L => el('div', {class: 'nw'}, ...L.map(([t, path, at]) => el('button', {on: {click: () => { met(); go(path, at); }}}, el('small', {}, C.pages.find(p => p[0] === path)[1]), t)));
   const showList = () => {
     const n = list().length, g = el('div', {class: 'pg'});
     for (const p of C.pages) { const m = list().filter(([, i]) => i.path === p[0]).length; g.append(el('a', {href: url(p[0]), class: st.seen[p[0]] ? 'ok' : null, 'aria-current': p === page ? 'page' : null}, p[1], el('small', {}, m ? `改了 ${m} 處` : st.seen[p[0]] ? '看過了' : '還沒看'))); }
-    open('換頁', [g, C.news.length ? el('h4', {}, '這次改好的') : null, C.news.length ? news() : null, n ? el('h4', {}, `改了 ${n} 處`) : el('p', {class: 'm'}, '還沒有修改。打開左下角的開關，再點網頁上的字或圖。'),
+    open('換頁', [g, C.news.length ? el('h4', {}, '這次改好的') : null, C.news.length ? news(C.news) : null, C.more.length ? el('h4', {}, '另外多放的') : null, C.more.length ? news(C.more) : null, n ? el('h4', {}, `改了 ${n} 處`) : el('p', {class: 'm'}, '還沒有修改。打開左下角的開關，再點網頁上的字或圖。'),
       ...list().sort((a, b) => a[1].t - b[1].t).map(([id, i]) => el('div', {class: 'it'}, el('span', {class: 'm'}, i.page + '　' + i.k), el('del', {}, i.orig), i.pic ? shotLine(id, '換成這張', i.pic) : i.now !== i.orig && (i.now || i.k === '文字') ? el('ins', {}, i.now || '（刪掉這段）') : null, i.note ? el('span', {}, '說明：' + i.note) : null,
         el('div', {class: 'row'}, el('button', {on: {click: () => go(i.path, id)}}, '去看這裡'), el('button', {class: 't', on: {click: () => { drop(id); save(); paint(); showList(); }}}, '不改了'))))]);
   };
@@ -184,12 +185,12 @@
   };
   const showSend = () => {
     const all = el('textarea', {placeholder: '整體感覺、想加的內容，都可以寫在這裡'}); all.value = st.all; all.oninput = () => { st.all = all.value.trim(); save(); };
-    const qs = C.qs.map(([q, opts, path, hint, pid], n) => {
+    const qs = C.qs.map(([q, opts, path, hint, pid, at], n) => {
       const v = st.qs[n] || (st.qs[n] = {}), note = el('input', {type: 'text', placeholder: hint || '可以在這裡說明'}), row = el('div', {class: 'row ch'});
       const sw = pid ? el('button', {class: 'k', type: 'button', hidden: v.a !== '想換一張', on: {click: () => { if (path === page[0]) { close(); jump(pid, true); } else location.href = C.base + path + '#swap=' + encodeURIComponent(pid); }}}, st.items[pid] && st.items[pid].pic ? '照片選好了，換另一張' : '選照片') : null;
       note.value = v.n || ''; note.hidden = !v.a || v.a === opts[0]; note.oninput = () => { v.n = note.value.trim(); save(); };
       opts.forEach(o => row.append(el('button', {type: 'button', 'aria-pressed': String(v.a === o), on: {click: () => { v.a = o; if (o === opts[0]) { v.n = ''; note.value = ''; } note.hidden = o === opts[0]; if (sw) sw.hidden = o !== '想換一張'; $$('button[aria-pressed]', row).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === o))); save(); }}}, o)));
-      row.append(el('button', {class: 't', type: 'button', on: {click: () => { if (path === page[0]) close(); else location.href = C.base + path; }}}, '去看'));
+      row.append(el('button', {class: 't', type: 'button', on: {click: () => go(path, at)}}, '去看'));
       return el('div', {class: 'q'}, el('p', {}, `${n + 1}. ${q}`), row, sw, note);
     });
     const gog = el('div', {class: 'row ch'});
@@ -250,12 +251,13 @@
   // 按上一頁回來時，瀏覽器會還原舊畫面，草稿要重讀，不然會蓋掉別頁剛改的
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   addEventListener('storage', e => { if (e.key === KEY) { st = read(); paint(); bar(); } });
-  if (!st.intro) {
-    const start = v => () => { st.intro = 1; save(); close(); setOn(v); };
-    if (C.news.length) open('改好了，再看一次', [el('p', {}, `你說的 ${C.news.length} 個地方都改好了，點一下就帶你過去。`), news(), el('p', {class: 'm'}, '還想改的，一樣直接點網頁上的字或圖。看完按右下角「傳給 Dennis」。'),
-      el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '從頭看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true});
+  // 網址後面有 #hat 是要直接看帽子攝影機那一塊，這次就不跳
+  if (st.intro !== seen && location.hash !== '#hat') {
+    const start = v => () => { close(); setOn(v); };
+    if (C.news.length) open('改好了，再看一次', [el('p', {}, `你說的 ${C.news.length} 個地方都改好了，點一下就帶你過去。`), news(C.news), C.more.length ? el('p', {}, `另外多放了 ${C.more.length} 樣：`) : null, C.more.length ? news(C.more) : null, el('p', {class: 'm'}, '還想改的，一樣直接點網頁上的字或圖。看完按右下角「傳給 Dennis」。'),
+      el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '從頭看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true, onClose: met});
     else open('奈可可的網站', [el('p', {}, `這是你網站的樣子，共 ${C.pages.length} 頁。想改哪裡，直接點那裡：`), el('p', {}, '點文字：直接改，馬上看到結果'), el('p', {}, '點畫或照片：選一張換上去，或說不要放'), el('p', {}, '看完按右下角「傳給 Dennis」'),
       el('p', {class: 'm'}, '首頁有兩面，右上角可以切換上班和下班。'), el('p', {class: 'm'}, '改到一半可以先離開，用同一支手機或電腦回來會接著改。'),
-      el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '先看看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true});
+      el('div', {class: 'row'}, el('button', {class: 'k', on: {click: start(false)}}, '先看看'), el('button', {on: {click: start(true)}}, '開始改'))], {wide: true, onClose: met});
   }
 })();

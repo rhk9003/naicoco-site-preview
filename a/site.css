@@ -194,10 +194,10 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .what h3{font-size:19px;letter-spacing:.1em;line-height:1.7}
 .what .lines{margin-top:8px}
 /* 疊三層，由下往上是影片、畫、帽簷；按「戴上帽子」帽簷先蓋下來，抬起來就是影片 */
-.eye{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:9/16;max-width:min(360px,calc((var(--vh) - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
+.eye{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:9/16;max-width:min(360px,calc((var(--vh) - var(--bar,0px) - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
 .wide .eye{aspect-ratio:16/9;max-width:none}
 .eye img{position:absolute;z-index:1;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .6s}
-.eye.mat{background:#f3f2ef}.eye.mat img{object-fit:contain;padding:6% 6% 9%}.wide .eye.mat img{padding:2.6% 3% 3.6%}
+.eye.mat img{object-fit:contain;padding:6% 6% 9%;background:#f3f2ef}.wide .eye.mat img{padding:2.6% 3% 3.6%}
 .film{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .6s}
 .film>*{display:block;width:100%;height:100%;border:0}
 .brim{position:absolute;z-index:2;top:0;left:-14%;right:-14%;height:112%;border-radius:0 0 50% 50%/0 0 24% 24%;transform:translateY(calc(-100% - 60px));transition:transform .7s cubic-bezier(.5,0,.15,1);pointer-events:none;
@@ -211,7 +211,7 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
   .hats .in{grid-template:"lead eye" auto "pick eye" auto "what eye" 1fr "ct eye" auto/minmax(0,1fr) auto;gap:26px 8vw}
   .hats .lead{grid-area:lead}.pick{grid-area:pick;flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:5px}
   .take{display:contents}.take .what{grid-area:what;align-self:end}.take .ct{grid-area:ct}
-  .take .eye{grid-area:eye;align-self:start;width:min(430px,40vw,calc((var(--vh) - 88px)*.5625));max-width:none}
+  .take .eye{grid-area:eye;align-self:start;width:min(430px,40vw,calc((var(--vh) - var(--bar,0px) - 88px)*.5625));max-width:none}
   .take.wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 300px))}.hats .in:has(>.wide) .pick{max-width:330px}
 }
 @media(min-width:1280px){   /* 電腦：畫在中間，標題與切換鈕貼在畫的右下角。只要有一支橫式影片，全部都用上面那種排法，換著看時小圖才不會跳位置 */
@@ -274,6 +274,12 @@ dialog::backdrop{background:#f6f4ef}
 .me2{display:grid;gap:36px}
 .self{margin-top:22px;font-size:18px;letter-spacing:.12em}
 .me2 figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%}
+.cv{padding-block:24px 76px}
+.cv .rows li{grid-template-columns:3.4em 1fr;gap:0 14px;padding:16px 0}
+.cv li>div{display:grid;gap:12px}
+.cv p{font-size:17px;letter-spacing:.06em;line-height:1.7}
+.cv small{display:block}
+.cv a{display:inline-block;padding:9px 0;margin:-9px 0;text-decoration:underline;text-decoration-color:#aeb3c0;text-underline-offset:7px}
 
 footer{border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px;padding-block:18px 34px}
@@ -362,6 +368,9 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .spread{margin-top:110px}
   .me2{grid-template-columns:1fr 440px;gap:90px;align-items:center}
   .me2 .txt{order:-1}.self{font-size:22px;font-weight:300}
+  .cv{display:grid;grid-template-columns:220px 1fr;column-gap:40px;align-items:baseline;padding-block:36px 120px}.cv .rows{margin:0}
+  .cv .rows li{grid-template-columns:7em 1fr;padding:24px 0}.cv li>div{gap:16px}.cv .it{display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:baseline}
+  .cv time{font-size:16px}.cv p{font-size:20px}
 }
 @media(min-width:1100px){.hero .label{font-size:14px}.label .t{font-size:19px}.label .lines{font-size:15px}}
 @media(min-width:2000px){.hero{--h:clamp(690px,var(--vh) - var(--bar,0px),1400px)}}   /* 大螢幕要高一點，畫框才不會被切到 */
