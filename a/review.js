@@ -245,7 +245,10 @@
     if (side && window.NK.setMode) window.NK.setMode(side, false);
     const box = e.closest('[data-view]'), mine = e.closest('[data-for]');
     const other = box && (mine ? box.dataset.view !== mine.dataset.for : !clear(e)) && $(mine ? `[data-view-set="${mine.dataset.for}"]` : '[data-view-set][aria-pressed=false]', box); if (other) other.click();   // 在另一個視角、另一款春聯就先換過去
-    setTimeout(() => { e.scrollIntoView({block: 'center'}); if (swap) { setOn(true); editPic(e, true); return; } e.classList.add('rv-at'); setTimeout(() => e.classList.remove('rv-at'), 2600); }, 450);
+    setTimeout(() => {
+      if (swap) { e.scrollIntoView({block: 'center'}); setOn(true); editPic(e, true); return; }
+      const r = e.getBoundingClientRect(), room = innerHeight - $('#rv .bar').offsetHeight;   // 扣掉底部工具列再置中；比畫面高的就從頂端開始看
+      scrollTo(0, scrollY + r.top - Math.max(8, (room - r.height) / 2)); e.classList.add('rv-at'); setTimeout(() => e.classList.remove('rv-at'), 2600); }, 450);
   };
 
   paint(); let was = ''; try { was = sessionStorage.getItem('naicoco-rv-on'); } catch {}
