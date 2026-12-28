@@ -43,6 +43,7 @@
 #rv .sf{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;font-weight:500}#rv .sf img,#rv .sf i{width:76px;height:76px;object-fit:cover;background:#f2f3f5}
 #rv .sf small{display:block;font-weight:400;font-size:14px;color:#5b6174;overflow-wrap:anywhere}
 .v-fog:has(.rv-new) .veil{display:none}
+.clip img.rv-new~*{display:none}   /* 換了照片：短片讓開，看得到換上去的那張 */
 /* 下面的工具列會蓋到頁面，留出位置 */
 body.rv{padding-bottom:66px}body.rv [data-rv]{scroll-margin-top:70px}body.rv{--bar:66px}
 /* 修改模式：可以改的字畫虛線，可以換的圖標「換圖」 */
@@ -50,8 +51,9 @@ body.rv-on [data-rv]{cursor:pointer;outline:1px dashed #c9604a99;outline-offset:
 body.rv-on [data-rvi],body.rv-on .fr{cursor:pointer}
 body.rv-on :is(li,h1,h2,a)>img[data-rvi]{outline:1px dashed #c9604a99;outline-offset:3px}
 body.rv-on .dia img[data-rvi]{outline:2px dashed #fffc;outline-offset:-7px}   /* 春聯是紅的，虛線用白色畫在紙裡面 */
-body.rv-on :is(.book,.spread,.ev li,.sheets figure,.me2 figure){position:relative}
-body.rv-on :is(.hero,.view,.four .door,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure,.eye:not(.load,.on))::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
+body.rv-on :is(.book,.spread,.ev li,.sheets figure,.me2 figure,.hats figure){position:relative}
+body.rv-on :is(.hero,.view,.four .door,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure,.hats figure,.pane,.eye:not(.load,.on))::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
+body.rv-on .clip .pane:not(:has(.rv-new))::after{right:58px}   /* 短片的角落是暫停鈕，標籤讓到旁邊 */
 body.rv-on .fr::after{right:0;bottom:0}body.rv-on .ev li:has(img)::after{bottom:32px}
 @media(min-width:600px){body.rv-on .ev li:has(img)::after{bottom:auto;top:36px}}
 [data-rv].rv-c{background:#ffe08a!important;color:#191616!important;outline:2px solid #c9604a!important;outline-offset:3px}

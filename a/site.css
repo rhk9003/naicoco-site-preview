@@ -183,14 +183,23 @@ nav a span{position:relative}nav a[aria-current] span::after{content:"";position
 /* ── 戴帽子：自己一頁放每一次，首頁只放最新的一次 ── */
 .hats .in{display:grid;gap:26px}
 .hats h2{font-size:23px;font-weight:300;letter-spacing:.14em;line-height:1.7}
-.hats .lead p,.caps .how{margin-top:10px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
+.hats .lead p{margin-top:14px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
+.hats .lead figure{max-width:440px;margin-top:20px}.hats .lead img{width:100%}
 .take{display:grid;gap:18px;align-content:start}.take .out[hidden]{display:none}
 .take .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}.take .out{font-size:14px}
 .what time{display:block;font-size:14px;letter-spacing:.06em;line-height:1.7;color:var(--soft);font-variant-numeric:tabular-nums}
 .what h3{font-size:19px;letter-spacing:.1em;line-height:1.7}
 .what .lines{margin-top:8px}
-.caps{display:grid;gap:68px}
-.caps .lead .lines{margin-top:18px;font-size:19px;font-weight:300;letter-spacing:.12em}
+/* 那一頁最上面：從旁邊拍的短片，和最新的一次（D-037）。短片疊在圖上面，播得出來才顯示 */
+.both{display:grid;gap:26px}
+.both .lines,.both h2{font-size:19px;font-weight:300;letter-spacing:.12em}.both .say .lines{margin-top:18px}
+.pane{position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;max-width:min(560px,calc((var(--vh) - var(--bar,0px) - 88px)*.8))}
+.pane img,.pane video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pane video{opacity:0;pointer-events:none}.clip.on video{opacity:1}
+.clip p{margin-top:14px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
+.hold{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:48px;height:48px;background:#fffffff2}.hold[hidden]{display:none}
+.hold i{width:12px;height:14px;border:solid var(--ink);border-width:0 4px}.clip.still .hold i{width:0;margin-left:3px;border-width:8px 0 8px 13px;border-color:#0000 #0000 #0000 var(--ink);height:0}
+.more{display:grid;gap:68px;padding-block:44px 40px}
 /* 疊三層，由下往上是影片、畫、帽簷；按「戴上帽子」帽簷先蓋下來，抬起來就是影片 */
 .eye{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:9/16;max-width:min(360px,calc((var(--vh) - var(--bar,0px) - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
 .wide .eye{aspect-ratio:16/9;max-width:none}
@@ -215,14 +224,23 @@ nav a span{position:relative}nav a[aria-current] span::after{content:"";position
 @media(min-width:1280px){   /* 電腦：畫在中間，標題與切換鈕貼在畫的右下角 */
   .hats .in:not(:has(>.wide)){grid-template:"lead eye ." auto ". eye what" 1fr ". eye ct" auto/minmax(0,1fr) auto 320px;gap:26px 44px}
 }
-/* 那一頁：一次一格，說明佔第一格；橫式影片佔兩格 */
-@media(min-width:680px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 36px}.caps .lead,.caps .wide{grid-column:1/-1}}
-@media(min-width:1000px){.caps{grid-template-columns:repeat(3,minmax(0,1fr));gap:104px 48px}.caps .lead{grid-column:auto}.caps .wide{grid-column:span 2}.caps .lead .lines{margin-top:26px;font-size:clamp(19px,2vw,23px)}.caps .how{margin-top:18px;font-size:clamp(15px,1.4vw,16px)}
-  .caps .take:not(.wide) .eye{max-width:clamp(214px,(var(--vh) - var(--bar,0px) - 274px)*.5625,360px)}}   /* 切換鈕一打開就看得到 */
-/* 只有一次的時候（第一支剛放上去）：平板兩欄；電腦左邊說明、中間大圖、右邊日期和切換鈕，跟首頁那一塊一樣 */
-@media(min-width:680px){.caps.one .lead{grid-column:auto}}
-@media(min-width:1000px){.caps.one{grid-template:"lead eye what" 1fr "lead eye ct" auto/minmax(0,1.15fr) auto minmax(0,.85fr);gap:26px 48px}.caps.one .lead{grid-area:lead}.caps.one .take{display:contents}
-  .caps.one .eye{grid-area:eye;width:clamp(250px,(var(--vh) - var(--bar,0px) - 200px)*.5625,430px);max-width:none!important}.caps.one .what{grid-area:what;align-self:end;margin:0}.caps.one .ct{grid-area:ct;margin:0}}
+/* 那一頁最上面：短片和最新的一次一樣高、並排，一打開就看得到切換鈕。--h 是高度，--k 是影片的寬高比；螢幕很矮時改成捲過去放得下一個畫面 */
+@media(min-width:680px){
+  .both{--g:36px;--k:.5625;--top:390px;--low:max(var(--vh) - var(--bar,0px) - var(--top),min(var(--vh) - var(--bar,0px) - 88px,340px));--h:min((100vw - var(--pad)*2 - var(--g))/(.8 + var(--k)),var(--low));
+    grid-template:"say lead" auto "clip take" auto/auto minmax(0,1fr);gap:34px var(--g)}
+  .both .say{grid-area:say}.both .lead{grid-area:lead;align-self:end}.both .clip{grid-area:clip;align-self:start}.both .take{grid-area:take}
+  .both .pane{width:calc(var(--h)*.8);max-width:none}.both .eye{width:calc(var(--h)*var(--k));max-width:none}
+  .flat{--k:1.7778;--top:440px}
+  .more{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 36px}.more .wide{grid-column:1/-1}
+}
+@media(min-width:680px) and (max-width:859px){.flat{grid-template:"say say lead" auto "clip take take" auto/calc(var(--h)*.8) auto minmax(0,1fr)}}   /* 橫式、直拿的平板：短片比標題那行字窄，字可以跨過去 */
+@media(min-width:1000px){   /* 電腦：直式影片的話，說明在左邊、兩個視角在右邊；橫式的說明留在上面 */
+  .both .lines{font-size:clamp(19px,2vw,23px)}.both .say .lines{margin-top:26px}
+  .both:not(.flat){--g:48px;--top:274px;--h:min((100vw - var(--pad)*2 - 396px)/1.3625,var(--low),600px);grid-template:"say clip take" auto "lead clip take" 1fr/minmax(0,1fr) auto auto;row-gap:26px}
+  .both:not(.flat) .lead{align-self:start}.both h2{font-size:clamp(17px,1.5vw,19px)}
+  .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:104px 48px;padding-block:60px 64px}.more .wide{grid-column:span 2}
+  .more .take:not(.wide) .eye{max-width:clamp(214px,(var(--vh) - var(--bar,0px) - 274px)*.5625,360px)}
+}
 
 /* 木框：從展場照取下來的真框，中間換成作品 */
 .fr{position:relative;display:block;width:100%;aspect-ratio:1;text-align:left}

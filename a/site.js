@@ -77,6 +77,20 @@
     addEventListener('scroll', mark, {passive: true}); mark();
   }
 
+  // ── 戴帽子那一頁的側拍短片：沒有聲音，看得到才播，右下角可以暫停。
+  // 手機省電模式不准自己播、或設定成減少動態時，就停在圈好攝影機的那一格，想看再按
+  $$('.clip').forEach(box => {
+    const v = $('video', box), b = $('.hold', box); let want = !calm, seen = false;
+    const paint = () => { box.classList.toggle('still', v.paused); b.setAttribute('aria-label', v.paused ? '播放短片' : '暫停短片'); };
+    const run = () => { const p = v.play(); if (p) p.catch(() => paint()); };   // 不准自己播：圖留著，按鈕變成播放
+    v.muted = true; b.hidden = false; paint();
+    v.addEventListener('playing', () => { box.classList.add('on'); paint(); }); v.addEventListener('pause', paint);
+    v.addEventListener('error', () => { box.classList.remove('on'); b.hidden = true; });   // 影片載不到：只剩圖，按鈕也收起來
+    b.addEventListener('click', () => { want = v.paused; if (want) run(); else v.pause(); });
+    if (!window.IntersectionObserver) { if (want) run(); return; }
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen && want) run(); else if (!seen) v.pause(); }, {threshold: .35}).observe($('.pane', box));
+  });
+
   // ── 戴帽子：按「戴上帽子」才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
   const eyes = $$('.eye[data-yt]');
   if (eyes.length) {
