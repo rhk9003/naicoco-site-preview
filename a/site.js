@@ -1,4 +1,4 @@
-/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、帽子攝影機、走近看 */
+/* 奈可可網站的互動：上班／下班、換視角、起霧、聊天室、寫生地圖、戴帽子、走近看 */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,12 +44,13 @@
     if (box.dataset.view === v) return;
     box.dataset.view = v;
     $$('[data-view-set]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.viewSet === v)));
+    $$('[data-for]', box).forEach(e => e.classList.toggle('now', e.dataset.for === v));
     box.dispatchEvent(new Event('look'));
   };
   $$('[data-view-set]').forEach(b => b.addEventListener('click', () => look(b.closest('[data-view]'), b.dataset.viewSet)));
 
-  // ── 春聯：還在下面的門先空著，滑到眼前才一張一張貼上去
-  const doors = calm || !window.IntersectionObserver ? [] : $$('.door').filter(d => d.getBoundingClientRect().top > innerHeight);
+  // ── 春聯：還在下面的（或在首頁另一面的）先空著，滑到眼前才一張一張貼上去
+  const doors = calm || !window.IntersectionObserver ? [] : $$('.door').filter(d => !d.offsetParent || d.getBoundingClientRect().top > innerHeight);
   if (doors.length) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('bare'); io.unobserve(e.target); } }), {threshold: .3});
     doors.forEach(d => { d.classList.add('bare'); io.observe(d); });
@@ -76,10 +77,11 @@
     addEventListener('scroll', mark, {passive: true}); mark();
   }
 
-  // ── 帽子攝影機：按「戴上帽子」才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
+  // ── 戴帽子：按「戴上帽子」才去載 YouTube，等的時候帽簷蓋著；播完自動換回畫好的那張
   const eyes = $$('.eye[data-yt]');
   if (eyes.length) {
-    let api = null, last = null, turned = 0;   // last：最近看的那一支。播放器只留它的，換一支就收掉前一個
+    let api = null, last = null, turned = 0;   // last：最近看的那一次。播放器只留它的，換一次就收掉前一個
+    const all = [], ahead = m => { if (last === m) return; if (last) { if (last.on()) return; last.quit(); } last = m; m.make(); };   // 先把播放器準備好
     const youtube = () => api = api || new Promise((ok, no) => {
       if (window.YT && window.YT.Player) { ok(window.YT); return; }
       const s = document.createElement('script');
@@ -142,22 +144,18 @@
         setTimeout(() => { if (p && up && !on()) p.pauseVideo(); }, eye.offsetParent ? 620 : 0);   // 等畫疊上來再停，不然會閃過播放器的暫停圖示；整塊已經收起來就馬上停
       };
       box.addEventListener('look', () => { if (on()) wear(); else take(); });
-      // iPhone 只准在「按下去的當下」播有聲音的影片，所以滑到這裡就先把播放器準備好；其他瀏覽器按了才載入
-      if (/Apple/.test(navigator.vendor)) {
-        let stay = 0;
-        new IntersectionObserver(es => {
-          clearTimeout(stay); if (!es[es.length - 1].isIntersecting) return;
-          stay = setTimeout(() => { if (last && last !== me) { if (last.on()) return; last.quit(); } last = me; make(); }, 400);
-        }, {threshold: .4}).observe(eye);
-      }
+      me.make = make; all.push(me);
     });
-    // 小圖：換看另一次畫的。一次只出現一支，正在看的先收掉
-    const takes = $$('.take'), picks = $$('.pick button');
-    picks.forEach((b, i) => b.addEventListener('click', () => {
-      picks.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
-      takes.forEach((t, n) => { t.hidden = n !== i; });
-      if (last && last.eye !== eyes[i]) { last.quit(); last = null; }
-    }));
+    // iPhone 只准在「按下去的當下」播有聲音的影片，所以先把播放器準備好；其他瀏覽器按了才載入。
+    // 手機準備畫面上最完整的那一次（原本那一次還一樣完整就不換），電腦是滑鼠移到哪一次就準備哪一次
+    if (/Apple/.test(navigator.vendor)) {
+      const seen = new Map(), much = m => m && seen.get(m.eye) || 0; let stay = 0;
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => seen.set(e.target, e.intersectionRatio)); clearTimeout(stay);
+        stay = setTimeout(() => { const m = all.reduce((a, b) => much(b) > much(a) + .05 ? b : a); if (much(m) >= .4 && much(m) > much(last) + .05) ahead(m); }, 400);
+      }, {threshold: [0, .2, .4, .6, .8, 1]});
+      all.forEach(m => { io.observe(m.eye); m.eye.closest('[data-view]').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ahead(m); }); });
+    }
     // 滑到看不見、或切到上班那一面，就拿下帽子、聲音停下來。全螢幕看片時轉手機也會動到畫面，那不算離開
     addEventListener('resize', () => { turned = Date.now(); });
     addEventListener('scroll', () => {

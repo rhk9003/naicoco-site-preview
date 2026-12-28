@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-mode="off" data-cny="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戴帽子｜奈可可（預覽）</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="奈可可畫畫的時候，帽子上夾著一台攝影機。看畫好的樣子，也看它是怎麼畫出來的。">
+<meta property="og:title" content="戴帽子｜奈可可">
+<meta property="og:description" content="奈可可畫畫的時候，帽子上夾著一台攝影機。看畫好的樣子，也看它是怎麼畫出來的。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="奈可可">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://rhk9003.github.io/naicoco-site-preview/hat/">
+<meta property="og:image" content="https://rhk9003.github.io/naicoco-site-preview/a/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="藍色木框裡，坐在馬桶上喝水的貓">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rhk9003.github.io/naicoco-site-preview/hat/">
+<link rel="icon" href="../a/icon.png">
+<link rel="apple-touch-icon" href="../a/icon.png">
+<script>(function () {
+var d = document.documentElement;
+var FIXED = ['01-01', '02-28', '04-04', '04-05', '05-01', '09-28', '10-10', '10-25', '12-25'];
+var LUNAR = ['2027-02-04','2027-02-05','2027-02-08','2027-02-09','2027-02-10','2027-03-01','2027-04-06','2027-04-30','2027-06-09','2027-09-15','2027-10-11','2027-12-24','2027-12-31'];
+var NK = window.NK = {
+now: function (date) {
+var p = {};
+new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Taipei', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+.formatToParts(date || new Date()).forEach(function (x) { p[x.type] = x.value; });
+var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), h = Number(p.hour) % 24, md = p.month + '-' + p.day;
+var hm = (h < 10 ? '0' : '') + h + ':' + p.minute;
+var off = day === 0 || day === 6 || FIXED.indexOf(md) > -1 || LUNAR.indexOf(p.year + '-' + md) > -1;
+var word = off ? '放假' : h >= 9 && h < 18 ? '上班時間' : '下班時間';
+return {date: p.year + '-' + md, hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
+}
+};
+var m = location.hash === '#work' ? 'on' : location.hash === '#off' || location.hash === '#hat' ? 'off' : '';
+try { m = m || sessionStorage.getItem('naicoco-mode') || ''; } catch (e) {}
+try { m = m || NK.now().mode; } catch (e) {}
+d.setAttribute('data-mode', m || 'off');
+try { var t = NK.now().date; d.setAttribute('data-cny', t <= '2027-01-11' ? 'pre' : t <= '2027-02-20' ? 'new' : 'old'); } catch (e) {}
+d.className = 'js';
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../a/site.css?v=e2674191">
+<link rel="stylesheet" href="../a/review.css?v=6dd9a9f1">
+</head>
+<body class="">
+<a class="skip" href="#main">跳到內容</a>
+<header class="top"><a class="name" href="../"><img src="../a/logo.webp" width="511" height="270" alt="奈可可" decoding="async"></a><nav aria-label="主選單"><a href="../events/"><span>活動</span></a><a href="../works/"><span>作品</span></a><a href="../sketch-map/"><span>寫生地圖</span></a><a href="../hat/" aria-current=page><span>戴帽子</span></a><a href="../couplets/"><span>春聯</span></a><a href="../stickers/"><span>貼圖</span></a><a href="../about/"><span>關於</span></a></nav></header>
+<main id="main">
+<div class="in page caps one"><div class="lead"><h1>戴帽子</h1><p class="lines"><span class="l">畫畫的時候，</span><span class="l">帽子上夾著一台攝影機。</span></p><p class="how"><span class="l">按「戴上帽子」，看它是怎麼畫出來的。</span></p><div class="smp"><i>範本</i><span>先借你工作坊畫小卡的短片，看看樣子。</span><span>等你戴著帽子錄好第一支再換上，</span><span>正式的網站也是那時候才會出現。</span></div></div>
+<article class="take" data-view="pic"><div class="eye mat" data-yt="sample-card" data-title="工作坊的小卡：戴上帽子看到的"><img src="../a/sample-card.jpg" width="870" height="1222" alt="工作坊上示範畫的小卡：蘋果、橘子、水草和一條小魚" loading=lazy decoding="async"><div class="film"></div><i class="brim"></i></div><div class="ct"><div class="sw" role="group" aria-label="切換畫好的或戴上帽子"><button type="button" data-view-set="pic" aria-pressed="true">畫好的</button><button type="button" data-view-set="hat" aria-pressed="false">戴上帽子</button></div><a class="go out" href="./?r" hidden>影片沒有載到，重新整理再試</a></div><div class="what"><time>2026.10.03</time><h3>工作坊的小卡</h3></div></article>
+</div>
+</main>
+<footer><div class="in"><p>奈可可　Naicoco</p><div class="soc"><a href="https://www.instagram.com/naicoco_life/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@naicoco_life" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/naicocogiliguala" target="_blank" rel="noopener">Facebook</a><a href="https://store.line.me/stickershop/author/136532/zh-Hant" target="_blank" rel="noopener">LINE 貼圖</a></div></div></footer>
+<script src="../a/sample.js?v=c84a2088" defer></script>
+<script src="../a/site.js?v=9430db37" defer></script>
+<script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25b", "pages": [["/", "首頁"], ["/events/", "活動"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/sketch-map/", "寫生地圖"], ["/hat/", "戴帽子"], ["/couplets/", "春聯", "/works/couplets/"], ["/stickers/", "貼圖", "/works/stickers/"], ["/about/", "關於"]], "qs": [["首頁那段個展簡介，這樣寫可以嗎？", ["可以", "想改"], "/", "想怎麼寫？"], ["愚老闆和浮游生物的介紹，這樣寫可以嗎？", ["可以", "想改", "先不要放"], "/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"], ["戴帽子自己一頁，這樣可以嗎？", ["可以", "想改，或想好名字了"], "/hat/", "想怎麼改、企劃叫什麼名字"], ["春聯在蝦皮的連結是哪一個？", ["晚點給", "貼在這裡"], "/couplets/", "貼上蝦皮商品頁的網址", null, ".buy"], ["前幾年也有畫春聯嗎？", ["沒有", "有，想放上來"], "/couplets/", "哪幾年、圖放在哪裡"]], "news": [["恭喜發財改貼在電腦上看盤", "/couplets/", ".four .desk"], ["換成藍色小鳥，整張都看得到", "/works/", ".hang .moss"], ["愚老闆換成「有事嗎？」", "/works/", ".hang .stick"]], "more": [["選單多了戴帽子、春聯、貼圖", "/", ".top nav"], ["戴帽子自己一頁，先放範本", "/hat/", ".caps .take"], ["作品牆上的春聯放大了", "/works/", ".hang .up"]], "done": {"pfog-4813@/works/": 1798437600000, "ps-32399114@/works/": 1798437600000}}</script>
+<script src="../a/review.js?v=a62946d5" defer></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
   let st = read(), canSave = true;
   const coarse = matchMedia('(pointer:coarse)').matches;
   const here = location.pathname.replace(/index\.html$/, '');
-  const page = C.pages.find(p => here === C.base + p[0]) || C.pages[0];
+  const page = C.pages.find(p => here === C.base + p[0]) || C.pages[0], tag0 = page[2] || page[0];   // tag0：圖的編號用的頁名。頁面搬家後照用舊的，換好的照片才對得上
 
   const el = (t, a = {}, ...k) => {
     const e = document.createElement(t);
@@ -27,10 +27,12 @@
   const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const blocks = $$(SEL.split(',').map(s => 'main ' + s).join(',')).filter(e => !e.closest(NO) && !$(SEL, e) && textOf(e));
   for (const e of blocks) { e._o = textOf(e); e._h = e.innerHTML; e.dataset.rv = 't' + hash(e._o); }
-  const pics = $$('main img:not(.wood)').filter(i => !i.closest('.veil,#zoom,.map,.pick') && i.getAttribute('src'));
+  const pics = $$('main img:not(.wood)').filter(i => !i.closest('.veil,#zoom,.map') && i.getAttribute('src'));
   const dup = {};   // 編號帶頁名：同一張圖用在兩頁時各換各的
-  for (const i of pics) { const id = 'p' + i.getAttribute('src').split('/').pop().replace(/\.\w+$/, '') + '@' + page[0]; dup[id] = (dup[id] || 0) + 1; i.dataset.rvi = id + (dup[id] > 1 ? '#' + dup[id] : ''); }
+  for (const i of pics) { const id = 'p' + i.getAttribute('src').split('/').pop().replace(/\.\w+$/, '') + '@' + tag0; dup[id] = (dup[id] || 0) + 1; i.dataset.rvi = id + (dup[id] > 1 ? '#' + dup[id] : ''); }
+  const was0 = JSON.stringify(st);
   for (const [id, i] of Object.entries(st.items)) if (i.k === '圖' && !id.includes('@')) { delete st.items[id]; st.items[id + '@' + i.path] = i; }   // 舊草稿的編號沒有頁名
+  for (const [now,, old] of C.pages) if (old) { for (const i of Object.values(st.items)) if (i.path === old) i.path = now; if (st.seen[old]) { delete st.seen[old]; st.seen[now] = 1; } }   // 搬家的頁面：草稿跟著搬
   const put = (e, t) => { e.textContent = ''; const L = t.split('\n'); L.forEach(s => e.append(L.length > 1 ? el('span', {class: 'l'}, s) : s)); };
 
   // ── 她選來換的照片：縮到長邊 2048，只放在這支手機或電腦（IndexedDB），按「傳給 Dennis」才會傳出去
@@ -42,6 +44,8 @@
   const hold = (id, blob) => { const o = shots.get(id); if (o) URL.revokeObjectURL(o.url); shots.set(id, {blob, url: URL.createObjectURL(blob)}); };
   const unhold = id => { const o = shots.get(id); if (o) URL.revokeObjectURL(o.url); shots.delete(id); db(s => s.delete(dbKey(id))).catch(() => {}); };
   const drop = id => { delete st.items[id]; unhold(id); };
+  for (const [id, t] of Object.entries(C.done || {})) if (st.items[id] && st.items[id].t < t) drop(id);   // 已經照她說的改好的，從草稿收掉
+  if (JSON.stringify(st) !== was0) try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}   // 搬好、收好就存回去
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const toBlob = (c, t) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), t, .9));
   const shrink = async f => {
@@ -75,7 +79,6 @@
       e._p = c; e.classList.toggle('rv-c', !!c); e.classList.toggle('rv-n', !!(i && !c && i.note));
     }
     for (const p of pics) { const id = p.dataset.rvi, i = st.items[id], s = shots.get(id); (p.closest('.fr') || p).classList.toggle('rv-n', !!i); wear(p, i && i.pic && s ? s.url : ''); }
-    for (const b of $$('.pick button')) wear($('img', b), $('#' + b.getAttribute('aria-controls') + ' [data-rvi]')._u || '');   // 帽子攝影機的小圖跟著大圖換
   };
   const photos = () => list().filter(([, i]) => i.pic).sort((a, b) => a[1].t - b[1].t);
   const ready = Promise.all(photos().map(([id]) => db(s => s.get(dbKey(id))).then(v => { if (v) hold(id, new Blob([v.b], {type: v.t})); }).catch(() => {}))).then(paint);
@@ -225,7 +228,7 @@
   // ── 修改模式的點擊：攔在最前面；換視角、上班下班的鈕照常能按，才改得到另一面
   addEventListener('click', e => {
     if (!on || root.contains(e.target) || !e.target.closest) return;
-    if (e.target.closest('[data-view-set],[data-mode-set],.pick,.eye:is(.load,.on)')) return;   // 換看另一支的小圖、正在放影片的那一格也不攔
+    if (e.target.closest('[data-view-set],[data-mode-set],.eye:is(.load,.on)')) return;   // 正在放影片的那一格也不攔
     if (!e.target.closest('main')) return;
     const t = e.target.closest('[data-rv]');
     let p = e.detail && document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset.rvi && clear(x)) || e.target.closest('[data-rvi]');
@@ -239,7 +242,6 @@
     const e = id && $(/^\./.test(id) ? id : `[data-rv="${CSS.escape(id)}"],[data-rvi="${CSS.escape(id)}"]`); if (!e) return;
     const side = e.closest('.side-on') ? 'on' : e.closest('.side-off') ? 'off' : '';   // 在首頁的另一面就先切過去
     if (side && window.NK.setMode) window.NK.setMode(side, false);
-    const take = e.closest('.take[hidden]'); if (take) $(`.pick [aria-controls="${take.id}"]`).click();   // 帽子攝影機的另一支就先換過去
     const box = e.closest('[data-view]'), mine = e.closest('[data-for]');
     const other = box && (mine ? box.dataset.view !== mine.dataset.for : !clear(e)) && $(mine ? `[data-view-set="${mine.dataset.for}"]` : '[data-view-set][aria-pressed=false]', box); if (other) other.click();   // 在另一個視角、另一款春聯就先換過去
     setTimeout(() => { e.scrollIntoView({block: 'center'}); if (swap) { setOn(true); editPic(e, true); return; } e.classList.add('rv-at'); setTimeout(() => e.classList.remove('rv-at'), 2600); }, 450);
@@ -252,7 +254,7 @@
   // 按上一頁回來時，瀏覽器會還原舊畫面，草稿要重讀，不然會蓋掉別頁剛改的
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   addEventListener('storage', e => { if (e.key === KEY) { st = read(); paint(); bar(); } });
-  // 網址後面有 #hat 是要直接看帽子攝影機那一塊，這次就不跳
+  // 網址後面有 #hat 是要直接看首頁戴帽子那一塊，這次就不跳
   if (st.intro !== seen && location.hash !== '#hat') {
     const start = v => () => { close(); setOn(v); };
     if (C.news.length) open('改好了，再看一次', [el('p', {}, `你說的 ${C.news.length} 個地方都改好了，點一下就帶你過去。`), news(C.news), C.more.length ? el('p', {}, `另外多放了 ${C.more.length} 樣：`) : null, C.more.length ? news(C.more) : null, el('p', {class: 'm'}, '還想改的，一樣直接點網頁上的字或圖。看完按右下角「傳給 Dennis」。'),

@@ -26,9 +26,10 @@ h1,h2,h3{font-weight:400}
 .name img{height:50px;width:auto}
 .name b{display:none;height:50px;align-content:center;font-weight:400;font-size:17px;letter-spacing:.3em;line-height:1.5}
 .name i{display:block;font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--soft)}
-nav{display:flex;justify-content:space-between;width:100%;margin-top:6px;font-size:15px;letter-spacing:.18em}
-nav a{display:flex;align-items:center;min-height:44px}
-nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px}
+/* 選單有七項：手機一排放完，字和按的範圍跟著螢幕寬度縮放。--np 是每一項左右各留多少可以按的地方 */
+nav{--np:clamp(4px,2.9vw - 4.4px,14px);display:flex;justify-content:space-between;width:calc(100% + var(--np)*2);margin:6px calc(var(--np)*-1) 0;font-size:clamp(12px,3.6vw,16px);letter-spacing:.06em;white-space:nowrap}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:var(--np)}
+nav a span{position:relative}nav a[aria-current] span::after{content:"";position:absolute;inset:auto 0 -3px;border-bottom:1px solid}   /* 底線不佔位，字才會跟旁邊一樣高 */
 
 /* ── 換視角的鈕：全站同一個樣子 ── */
 .sw{display:inline-flex;gap:3px;padding:3px;border:1px solid currentColor}
@@ -179,21 +180,17 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .stops .lines{margin-top:10px}
 .stops .go{margin-top:8px;font-size:14px}
 
-/* ── 帽子攝影機：首頁自己一塊，一次看一支，小圖換著看 ── */
+/* ── 戴帽子：自己一頁放每一次，首頁只放最新的一次 ── */
 .hats .in{display:grid;gap:26px}
 .hats h2{font-size:23px;font-weight:300;letter-spacing:.14em;line-height:1.7}
-.hats .lead p{margin-top:10px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
-.pick{display:flex;gap:11px;margin:0 calc(var(--pad)*-1) 0 -5px;padding:5px var(--pad) 5px 5px;overflow-x:auto;scrollbar-width:none}
-.pick::-webkit-scrollbar{display:none}
-.pick button{flex:none;width:76px;height:76px}
-.pick img{width:100%;height:100%;object-fit:cover}
-.pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
-.pick button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.take{display:grid;gap:18px}.take[hidden],.take .out[hidden]{display:none}
+.hats .lead p,.caps .how{margin-top:10px;font-size:15px;line-height:1.9;letter-spacing:.06em;color:var(--soft)}
+.take{display:grid;gap:18px;align-content:start}.take .out[hidden]{display:none}
 .take .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}.take .out{font-size:14px}
 .what time{display:block;font-size:14px;letter-spacing:.06em;line-height:1.7;color:var(--soft);font-variant-numeric:tabular-nums}
 .what h3{font-size:19px;letter-spacing:.1em;line-height:1.7}
 .what .lines{margin-top:8px}
+.caps{display:grid;gap:68px}
+.caps .lead .lines{margin-top:18px;font-size:19px;font-weight:300;letter-spacing:.12em}
 /* 疊三層，由下往上是影片、畫、帽簷；按「戴上帽子」帽簷先蓋下來，抬起來就是影片 */
 .eye{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:9/16;max-width:min(360px,calc((var(--vh) - var(--bar,0px) - 88px)*.5625))}   /* 矮的手機縮一點，影片和切換鈕才放得進同一個畫面 */
 .wide .eye{aspect-ratio:16/9;max-width:none}
@@ -208,17 +205,24 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .eye.on img{opacity:0;transition:none;pointer-events:none}   /* 讓開，才點得到播放器 */
 .eye.load .brim{transform:translateY(-15%);transition:transform .5s cubic-bezier(.45,0,.3,1);animation:nod 1s ease-in-out .55s infinite alternate}
 @keyframes nod{to{translate:0 -4%}}
-@media(min-width:760px){   /* 平板：左邊說明、小圖、標題與切換鈕，右邊是那一格畫面 */
-  .hats .in{grid-template:"lead eye" auto "pick eye" auto "what eye" 1fr "ct eye" auto/minmax(0,1fr) auto;gap:26px 8vw}
-  .hats .lead{grid-area:lead}.pick{grid-area:pick;flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:5px}
-  .take{display:contents}.take .what{grid-area:what;align-self:end}.take .ct{grid-area:ct}
-  .take .eye{grid-area:eye;align-self:start;width:min(430px,40vw,calc((var(--vh) - var(--bar,0px) - 88px)*.5625));max-width:none}
-  .take.wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 300px))}.hats .in:has(>.wide) .pick{max-width:330px}
+@media(min-width:760px){   /* 首頁那一塊。平板：左邊說明、標題與切換鈕，右邊是那一格畫面 */
+  .hats .in{grid-template:"lead eye" auto "what eye" 1fr "ct eye" auto/minmax(0,1fr) auto;gap:26px 8vw}
+  .hats .lead{grid-area:lead}
+  .hats .take{display:contents}.hats .what{grid-area:what;align-self:end}.hats .ct{grid-area:ct}
+  .hats .eye{grid-area:eye;align-self:start;width:min(430px,40vw,calc((var(--vh) - var(--bar,0px) - 88px)*.5625));max-width:none}
+  .hats .wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 300px))}
 }
-@media(min-width:1280px){   /* 電腦：畫在中間，標題與切換鈕貼在畫的右下角。只要有一支橫式影片，全部都用上面那種排法，換著看時小圖才不會跳位置 */
-  .hats .in:not(:has(>.wide)){grid-template:"lead eye ." auto "pick eye what" 1fr "pick eye ct" auto/minmax(0,1fr) auto 300px;gap:26px 44px}
-  .hats .in:not(:has(>.wide)) .pick{align-self:end}
+@media(min-width:1280px){   /* 電腦：畫在中間，標題與切換鈕貼在畫的右下角 */
+  .hats .in:not(:has(>.wide)){grid-template:"lead eye ." auto ". eye what" 1fr ". eye ct" auto/minmax(0,1fr) auto 320px;gap:26px 44px}
 }
+/* 那一頁：一次一格，說明佔第一格；橫式影片佔兩格 */
+@media(min-width:680px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 36px}.caps .lead,.caps .wide{grid-column:1/-1}}
+@media(min-width:1000px){.caps{grid-template-columns:repeat(3,minmax(0,1fr));gap:104px 48px}.caps .lead{grid-column:auto}.caps .wide{grid-column:span 2}.caps .lead .lines{margin-top:26px;font-size:clamp(19px,2vw,23px)}.caps .how{margin-top:18px;font-size:clamp(15px,1.4vw,16px)}
+  .caps .take:not(.wide) .eye{max-width:clamp(214px,(var(--vh) - var(--bar,0px) - 274px)*.5625,360px)}}   /* 切換鈕一打開就看得到 */
+/* 只有一次的時候（第一支剛放上去）：平板兩欄；電腦左邊說明、中間大圖、右邊日期和切換鈕，跟首頁那一塊一樣 */
+@media(min-width:680px){.caps.one .lead{grid-column:auto}}
+@media(min-width:1000px){.caps.one{grid-template:"lead eye what" 1fr "lead eye ct" auto/minmax(0,1.15fr) auto minmax(0,.85fr);gap:26px 48px}.caps.one .lead{grid-area:lead}.caps.one .take{display:contents}
+  .caps.one .eye{grid-area:eye;width:clamp(250px,(var(--vh) - var(--bar,0px) - 200px)*.5625,430px);max-width:none!important}.caps.one .what{grid-area:what;align-self:end;margin:0}.caps.one .ct{grid-area:ct;margin:0}}
 
 /* 木框：從展場照取下來的真框，中間換成作品 */
 .fr{position:relative;display:block;width:100%;aspect-ratio:1;text-align:left}
@@ -230,15 +234,28 @@ nav a[aria-current] span{border-bottom:1px solid currentColor;padding-bottom:2px
 .green{--o:8.2% 10.3% 12.1% 10.7%}.olive{--o:10.1% 10.1% 10.7% 10.1%}.pink{--o:10.1% 11% 12.1% 11.5%}.steel{--o:5% 6.1% 6.1% 5.8%}.teal{--o:6.4% 7% 7.3% 7%}
 .blue{--o:4.8% 8.7% 9% 7.6%;aspect-ratio:720/918}.gold{--o:6% 8.1% 7.1% 8.4%;aspect-ratio:720/934}
 .land{--o:8.7% 9% 7.6% 4.8%;aspect-ratio:918/720}.land .art img{object-fit:contain;padding:7% 6%}
+.moss{--o:8.4% 7.98% 12.3% 8.29%;aspect-ratio:939/720}   /* 開口就是一排藍鳥那張的比例，整張都看得到 */
 button.fr{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .wall,.onwall{background:#f3f2ef url(wall.jpg) 0 0/500px 450px}
 .onwall .wall{background:none}
 
-/* ── 羊年春聯：貼在門上看 ──
-   門和春聯照同一把尺放，單位是公分：--w、--hh 是看得到多寬多高，--top 是從門的哪裡開始看；每一張自己有位置 --x --y、邊長 --s、歪幾度 --r */
-.door{--w:40;--hh:41;--top:1.2;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--w)/var(--hh);background:#b9bfbd}
-.door .wood{position:absolute;max-width:none;width:calc(62/var(--w)*100%);left:calc(50% - 31/var(--w)*100%);top:calc(var(--top)/var(--hh)*-100%)}
-.dia{position:absolute;display:block;padding:0;left:calc(50% + var(--x)/var(--w)*100%);top:calc((var(--y) - var(--top))/var(--hh)*100%);width:calc(var(--s)/var(--w)*100%);aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(45deg + var(--r)))}
+/* ── 春聯：貼在門上、貼在電腦螢幕上看 ──
+   場景和春聯照同一把尺放，單位是公分：--w、--hh 是看得到多寬多高，--top 是從場景的哪裡開始看，--iw 是場景圖有多寬；每一張自己有位置 --x --y、邊長 --s、歪幾度 --r。
+   電腦比門寬，--z 是往後站幾倍才看得到整台 */
+.door{--w:40;--hh:41;--top:1.2;--iw:62;--z:1;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--w)/var(--hh);background:#b9bfbd}
+.desk{--iw:66;--z:1.4;--top:2.4}
+.door .wood{position:absolute;max-width:none;width:calc(var(--iw)/(var(--w)*var(--z))*100%);left:calc(50% - var(--iw)/2/(var(--w)*var(--z))*100%);top:calc(var(--top)/(var(--hh)*var(--z))*-100%)}
+.dia{position:absolute;display:block;padding:0;left:calc(50% + var(--x)/(var(--w)*var(--z,1))*100%);top:calc((var(--y) - var(--top))/(var(--hh)*var(--z,1))*100%);width:calc(var(--s)/(var(--w)*var(--z,1))*100%);aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(45deg + var(--r)))}
+/* 看盤畫面：剛好蓋在螢幕亮的那一塊（52.7 × 29.6 公分）。春聯貼好以後，K 線一根一根長上去 */
+.kline{position:absolute;left:calc(50% - 26.35/(var(--w)*var(--z))*100%);top:calc((5.65 - var(--top))/(var(--hh)*var(--z))*100%);width:calc(52.7/(var(--w)*var(--z))*100%);aspect-ratio:527/296;overflow:hidden}
+.kline path{vector-effect:non-scaling-stroke;fill:none;stroke-width:1px}
+.kline .g{stroke:#ffffff17}.kline .u{fill:#ef5b54;stroke:#ef5b54}.kline .d{fill:#35b38a;stroke:#35b38a}.kline .v{stroke:none;opacity:.42}
+.kline .m{stroke-width:1.4px;stroke-linejoin:round}.kline .m1{stroke:#f0c75e}.kline .m2{stroke:#7fb4ea}
+.kline [style]{transform-box:fill-box;transform-origin:50% 100%;animation:grow .34s calc(.95s + var(--i)*.03s) cubic-bezier(.2,.8,.3,1) backwards}
+.kline .m{stroke-dasharray:1;animation:draw 1.4s 1s linear backwards}
+@keyframes grow{from{transform:scaleY(0);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.bare .kline [style],.bare .kline .m{animation:none;opacity:0}
 .dia .art,.dia img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
 /* 紙的影子往右下、受光從左上，因為整張轉了 45 度，在這裡寫成往右、從左 */
 .dia::before{content:"";position:absolute;inset:1.5%;box-shadow:1px 0 1px #0003,4px 0 5px #0005,14px -1px 20px #0004}
@@ -252,8 +269,8 @@ button.fr{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .says{display:grid}
 [data-for]{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
 [data-for] .dia{opacity:0;scale:1.22;transition:opacity 0s .45s,scale 0s .45s}
-[data-view=sleep] [data-for=sleep],[data-view=cat] [data-for=cat],[data-view=white] [data-for=white]{opacity:1;visibility:visible;transition:opacity .45s}
-[data-view=sleep] [data-for=sleep]:not(.bare) .dia,[data-view=cat] [data-for=cat]:not(.bare) .dia,[data-view=white] [data-for=white]:not(.bare) .dia{opacity:1;scale:1;transition:opacity .16s calc(.3s + var(--n)*.2s),scale .34s calc(.3s + var(--n)*.2s) cubic-bezier(.3,1.5,.5,1)}
+.now[data-for]{opacity:1;visibility:visible;transition:opacity .45s}
+.now[data-for]:not(.bare) .dia{opacity:1;scale:1;transition:opacity .16s calc(.3s + var(--n)*.2s),scale .34s calc(.3s + var(--n)*.2s) cubic-bezier(.3,1.5,.5,1)}
 .cny .sw button{padding:0 9px 0 11px;letter-spacing:.1em}
 /* 日子到了自己換：pre 預購中、new 截止了年還沒過完、old 年過完了 */
 [data-cny=new] .only-pre,[data-cny=old] .only-pre,[data-cny=pre] .only-new,[data-cny=old] .only-new,[data-cny=old] .not-old{display:none}
@@ -261,21 +278,23 @@ button.fr{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .cl{display:grid;gap:22px;padding-bottom:36px}
 .four{display:grid;gap:52px}
 .four .door{margin-inline:calc(var(--pad)*-1)}
-.four h2{margin-top:22px;font-size:21px;font-weight:500;letter-spacing:.16em;line-height:1.6}
-.four article{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;align-content:start}.four article>:not(h2,.kind){grid-column:1/-1}
+.cl h2{font-size:21px;font-weight:300;letter-spacing:.16em;line-height:1.7}.cl h1+h2{margin-top:6px}.cl .meta{margin-top:2px}
+.yr+.yr{margin-top:96px}.yrs{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}.yrs a{padding:9px 0;text-decoration:underline;text-decoration-color:#aeb3c0;text-underline-offset:7px}
+.four h3{margin-top:22px;font-size:21px;font-weight:500;letter-spacing:.16em;line-height:1.6}
+.four article{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;align-content:start}.four article>:not(h3,.kind){grid-column:1/-1}
 .four .kind{align-self:end;padding-bottom:3px}.four .lines{margin-top:8px}
 .buy{display:grid;gap:52px;padding-block:76px 30px;scroll-margin-top:0}
 .buy .lines{margin-top:20px}.buy .btn{display:inline-flex;align-items:center;margin-top:18px;background:var(--ink);color:#fff;border-color:var(--ink);letter-spacing:.2em}
-/* 作品牆上那一張：不裝框，直接貼在牆上 */
-.up{--w:30.4;--hh:30.4;--top:0;position:relative;display:block;aspect-ratio:1}
-.up .dia{--x:0!important;--y:15.2!important}
+/* 作品牆上的四張：不裝框，四款的大張直接貼在牆上，拼成一個大的 */
+.up{--w:61;--hh:61;--top:0;position:relative;display:block;aspect-ratio:1}
+.up .dia{--x:0!important;--y:14.9!important}.up .dia:nth-child(2){--x:-15.6!important;--y:30.5!important}.up .dia:nth-child(3){--x:15.6!important;--y:30.5!important}.up .dia:nth-child(4){--y:46.1!important}
 .zoom.sq img{width:calc(min(100vw - var(--pad)*2,var(--vh) - 160px,640px)*.7071);height:auto;aspect-ratio:1;transform:rotate(45deg);mix-blend-mode:normal;box-shadow:12px 0 24px #0003}
 
 /* 作品 */
 .works{padding-block:6px 96px}
 .hang{display:grid;gap:62px;padding-top:44px}
 .hang>a{display:block}
-.hang>a:nth-child(1){width:88%}.hang>a:nth-child(2){width:62%;justify-self:end}.hang>a:nth-child(3){width:70%}.hang>a:nth-child(4){width:52%;justify-self:end}.hang>a:nth-child(5){width:80%;justify-self:center;text-align:center}
+.hang>a:nth-child(1){width:88%}.hang>a:nth-child(2){width:62%;justify-self:end}.hang>a:nth-child(3){width:86%}.hang>a:nth-child(4){width:52%;justify-self:end}.hang>a:nth-child(5){text-align:center}
 .tag{margin-top:26px;font-size:16px;letter-spacing:.1em;line-height:1.7}
 .tag small{display:block;font-size:13px;letter-spacing:.06em;color:var(--soft)}
 .stick{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 4px rgba(38,40,52,.28));transform:rotate(-4deg)}
@@ -327,7 +346,7 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
 @media(min-width:600px) and (max-width:899px){
   .v-cat{aspect-ratio:3/2}.v-fog{aspect-ratio:3/2}
   .faces{grid-template-columns:repeat(4,1fr)}.faces div:nth-child(n+5){display:block}
-  .v-door .door{--w:60;--hh:39}
+  .v-door .door{--w:60;--hh:39}.v-door .desk{--w:54;--hh:40;--z:1.2;--top:1.8}
   .salon{grid-template-columns:repeat(4,1fr)}.salon .three{grid-template-columns:repeat(3,1fr)}.salon .three>:nth-child(3){grid-column:auto;width:100%}
   .sheets{columns:2;column-gap:24px}
   .ev li:has(img){grid-template-columns:1fr 240px;column-gap:28px;align-content:start}.ev li:has(img)>*{grid-column:1}.ev li img{grid-column:2!important;grid-row:1/span 5;margin:0}
@@ -344,7 +363,8 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .top{flex-wrap:nowrap;padding-top:30px;gap:44px}
   .name img,.name b{height:64px}
   .name b{font-size:19px}.name i{font-size:13px}
-  nav,.home nav{width:auto;margin:0 0 0 auto;gap:36px;font-size:16px}
+  nav,.home nav{--np:clamp(7px,1.35vw,18px);width:auto;margin:0 calc(var(--np)*-1) 0 auto;font-size:16px;letter-spacing:.14em}
+  .home nav{margin-right:0}
   .home nav{order:2}.home .ctl{order:3}
   .home .ctl{position:relative}.home .clock{position:absolute;right:0;top:calc(100% + 8px)}
   .pre{font-size:15px}.big{font-size:clamp(38px,3.5vw,52px);line-height:1.62}
@@ -362,16 +382,16 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .cny .duo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end}
   .cny .cap{grid-template-columns:1fr;justify-items:start;padding:0;gap:20px}.cny .cap>*{grid-column:1!important}
   .cny.one .duo{grid-template-columns:300px minmax(0,1fr)}.cny.one .cap{order:-1}.cny+.line{padding-top:132px}
-  .v-door{margin:0}.v-door .door{--w:54;--hh:40}
+  .v-door{margin:0}.v-door .door{--w:54;--hh:40}.v-door .desk{--z:1.2;--top:1.8}
   .cl{grid-template-columns:1fr 1fr;gap:44px;align-items:end;padding-bottom:56px}
-  .four h2{margin-top:28px;font-size:23px}.buy{grid-template-columns:1fr 1fr;gap:44px;padding-block:120px 60px}
+  .cl h2{font-size:27px}.four h3{margin-top:28px;font-size:23px}.buy{grid-template-columns:1fr 1fr;gap:44px;padding-block:120px 60px}
   .v-cat{aspect-ratio:2/1.12}
   .faces{grid-template-columns:repeat(4,1fr)}.faces div:nth-child(n+5){display:block}
   .faces img{transform:scale(1.4)}[data-view=it] .faces img{transform:scale(1.16)}
   .v-fog{aspect-ratio:1900/1340;max-height:94vh;width:100%}.v-fog picture img{object-position:50% 0}
   .fogs .only-s{display:none}
   .hats h2{font-size:30px}.hats .lead p{font-size:16px}.what h3{font-size:22px}
-  .pick button{width:96px;height:96px}.take.wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 384px))}
+  .hats .wide .eye{width:min(680px,calc(92vw - var(--pad)*2 - 384px))}
   .foot2{grid-template-columns:1.5fr 1fr;gap:96px;padding-block:140px 96px}
   .rows li{grid-template-columns:9em 1fr auto;padding:18px 0}.rows b{font-size:20px}.rows small{grid-column:3;font-size:15px}
   .mail{font-size:19px}
@@ -400,8 +420,8 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
 
   .hang{grid-template-columns:repeat(12,1fr);gap:0;padding-top:64px;align-items:start}
   .hang>a:nth-child(1){grid-column:1/7;width:auto}.hang>a:nth-child(2){grid-column:8/12;width:auto;justify-self:stretch;margin-top:70px}
-  .hang>a:nth-child(3){grid-column:2/6;width:auto;margin-top:96px}.hang>a:nth-child(4){grid-column:8/11;width:auto;justify-self:stretch;margin-top:120px}
-  .hang>a:nth-child(5){grid-column:5/9;width:auto;margin-top:70px}
+  .hang>a:nth-child(3){grid-column:1/6;width:auto;margin-top:96px}.hang>a:nth-child(4){grid-column:8/11;width:auto;justify-self:stretch;margin-top:120px}
+  .hang>a:nth-child(5){grid-column:4/10;margin-top:70px}
   .tag{margin-top:34px;font-size:18px}.tag small{font-size:14px}
   .salon{grid-template-columns:repeat(4,1fr);gap:54px 50px;padding-block:84px 120px}
   .salon .three{grid-template-columns:repeat(3,1fr);gap:70px;padding:20px 60px}.salon .three>:nth-child(3){grid-column:auto;width:100%}
@@ -418,8 +438,9 @@ footer p{font-size:13px;letter-spacing:.1em;color:var(--soft)}
   .cv .rows li{grid-template-columns:7em 1fr;padding:24px 0}.cv li>div{gap:16px}.cv .it{display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:baseline}
   .cv time{font-size:16px}.cv p{font-size:20px}
 }
-@media(min-width:600px){.four{grid-template-columns:1fr 1fr;gap:56px 24px}.four .door{--w:42;--hh:40;margin:0}}
-@media(min-width:900px){.four{gap:84px 44px}.four .door{--w:48}}
+@media(min-width:600px){.four{grid-template-columns:1fr 1fr;gap:56px 24px}.four .door{--w:42;--hh:40;margin:0}.four .desk{--z:1.36}}
+@media(min-width:900px){.four{gap:84px 44px}.four .door{--w:48}.four .desk{--z:1.2;--top:1.8}}
+@media(min-width:900px) and (max-width:1099px){.office{grid-template-columns:1fr 440px;gap:48px}.office .big{font-size:3.4vw}}   /* 平板橫拿：第一句才不會斷在「的」 */
 @media(min-width:1100px){.hero .label{font-size:14px}.label .t{font-size:19px}.label .lines{font-size:15px}}
 @media(min-width:2000px){.hero{--h:clamp(690px,var(--vh) - var(--bar,0px),1400px)}}   /* 大螢幕要高一點，畫框才不會被切到 */
 @media(min-width:900px) and (hover:hover){button.fr:hover{transform:translateY(-4px)}}
