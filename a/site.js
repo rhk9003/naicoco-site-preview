@@ -48,6 +48,13 @@
   };
   $$('[data-view-set]').forEach(b => b.addEventListener('click', () => look(b.closest('[data-view]'), b.dataset.viewSet)));
 
+  // ── 春聯：還在下面的門先空著，滑到眼前才一張一張貼上去
+  const doors = calm || !window.IntersectionObserver ? [] : $$('.door').filter(d => d.getBoundingClientRect().top > innerHeight);
+  if (doors.length) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('bare'); io.unobserve(e.target); } }), {threshold: .3});
+    doors.forEach(d => { d.classList.add('bare'); io.observe(d); });
+  }
+
   // ── 霧：畫面在動的時候起霧，停下來約半秒後慢慢散開
   if ($('.v-fog') && !calm) {
     let timer;

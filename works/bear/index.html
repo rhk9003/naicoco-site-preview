@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-mode="off">
+<html lang="zh-Hant" data-mode="off" data-cny="pre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,20 +33,21 @@ var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), 
 var hm = (h < 10 ? '0' : '') + h + ':' + p.minute;
 var off = day === 0 || day === 6 || FIXED.indexOf(md) > -1 || LUNAR.indexOf(p.year + '-' + md) > -1;
 var word = off ? '放假' : h >= 9 && h < 18 ? '上班時間' : '下班時間';
-return {hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
+return {date: p.year + '-' + md, hm: hm, mode: word === '上班時間' ? 'on' : 'off', label: '現在　週' + '日一二三四五六'.charAt(day) + ' ' + hm + '　' + word};
 }
 };
 var m = location.hash === '#work' ? 'on' : location.hash === '#off' || location.hash === '#hat' ? 'off' : '';
 try { m = m || sessionStorage.getItem('naicoco-mode') || ''; } catch (e) {}
 try { m = m || NK.now().mode; } catch (e) {}
 d.setAttribute('data-mode', m || 'off');
+try { var t = NK.now().date; d.setAttribute('data-cny', t <= '2027-01-11' ? 'pre' : t <= '2027-02-20' ? 'new' : 'old'); } catch (e) {}
 d.className = 'js';
 })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../a/site.css?v=69cfe85d">
-<link rel="stylesheet" href="../../a/review.css?v=01d2a816">
+<link rel="stylesheet" href="../../a/site.css?v=12b05bc3">
+<link rel="stylesheet" href="../../a/review.css?v=c9405ada">
 </head>
 <body class="">
 <a class="skip" href="#main">跳到內容</a>
@@ -62,8 +63,8 @@ d.className = 'js';
 <div style="height:60px"></div><div class="in next"><a class="go" href="../../works/">全部作品</a><a class="go" href="../../works/cats/">牠眼中的 他眼中的牠</a></div>
 </main>
 <footer><div class="in"><p>奈可可　Naicoco</p><div class="soc"><a href="https://www.instagram.com/naicoco_life/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@naicoco_life" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/naicocogiliguala" target="_blank" rel="noopener">Facebook</a><a href="https://store.line.me/stickershop/author/136532/zh-Hant" target="_blank" rel="noopener">LINE 貼圖</a></div></div></footer>
-<script src="../../a/site.js?v=90f339a2" defer></script>
-<script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25b", "pages": [["/", "首頁"], ["/events/", "活動"], ["/sketch-map/", "寫生地圖"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/works/stickers/", "LINE 貼圖"], ["/about/", "關於"]], "qs": [["首頁那段個展簡介，這樣寫可以嗎？", ["可以", "想改"], "/", "想怎麼寫？"], ["愚老闆和浮游生物的介紹，這樣寫可以嗎？", ["可以", "想改", "先不要放"], "/works/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"], ["帽子攝影機放在首頁，這樣可以嗎？", ["可以", "想改，或想好名字了"], "/", "想怎麼改、企劃叫什麼名字", null, ".hats"]], "news": [["馬桶貓的旁邊寫上個展簡介", "/", ".hero .label"], ["北極熊換成沒有字的圖，看得到整張", "/", ".bear .v-bear"], ["工作坊換成你在教學的照片", "/events/", ".ev img[src*=workshop]"], ["畫速寫本那張，看得到整張", "/events/", ".ev img[src*=her]"]], "more": [["加上你的經歷，2021 到 2026 年", "/about/", ".cv"], ["帽子攝影機，先放範本給你看", "/", ".hats"]]}</script>
-<script src="../../a/review.js?v=3d3dda26" defer></script>
+<script src="../../a/site.js?v=92685946" defer></script>
+<script>window.RV_CONFIG={"base": "/naicoco-site-preview", "rev": "2026-12-25b", "pages": [["/", "首頁"], ["/events/", "活動"], ["/sketch-map/", "寫生地圖"], ["/works/", "作品"], ["/works/bear/", "熊熊的一天"], ["/works/cats/", "貓展"], ["/works/fog/", "霧裡的鄰居"], ["/works/stickers/", "LINE 貼圖"], ["/works/couplets/", "春聯"], ["/about/", "關於"]], "qs": [["首頁那段個展簡介，這樣寫可以嗎？", ["可以", "想改"], "/", "想怎麼寫？"], ["愚老闆和浮游生物的介紹，這樣寫可以嗎？", ["可以", "想改", "先不要放"], "/works/stickers/", "想怎麼介紹它們？"], ["2027 年的駐村和個展，日期、地點可以放了嗎？", ["還沒定", "可以，寫在這裡"], "/events/", "名稱、日期、地點"], ["帽子攝影機放在首頁，這樣可以嗎？", ["可以", "想改，或想好名字了"], "/", "想怎麼改、企劃叫什麼名字", null, ".hats"], ["春聯在蝦皮的連結是哪一個？", ["晚點給", "貼在這裡"], "/works/couplets/", "貼上蝦皮商品頁的網址", null, ".buy"]], "news": [["馬桶貓的旁邊寫上個展簡介", "/", ".hero .label"], ["北極熊換成沒有字的圖，看得到整張", "/", ".bear .v-bear"], ["工作坊換成你在教學的照片", "/events/", ".ev img[src*=workshop]"], ["畫速寫本那張，看得到整張", "/events/", ".ev img[src*=her]"]], "more": [["羊年春聯，四款貼在四扇門上", "/works/couplets/", ".four .door"], ["加上你的經歷，2021 到 2026 年", "/about/", ".cv"], ["帽子攝影機，先放範本給你看", "/", ".hats"]]}</script>
+<script src="../../a/review.js?v=651b923f" defer></script>
 </body>
 </html>

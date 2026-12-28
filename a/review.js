@@ -1,5 +1,5 @@
 /* 奈可可網站・修改模式（只在預覽版載入）。
-   點字就地改、點照片直接換上新的，九頁共用一份草稿（存在這支手機或電腦），最後把修改內容與照片傳給 Dennis。 */
+   點字就地改、點照片直接換上新的，每一頁共用一份草稿（存在這支手機或電腦），最後把修改內容與照片傳給 Dennis。 */
 (() => {
   'use strict';
   const C = window.RV_CONFIG, KEY = 'naicoco-review:' + C.rev;
@@ -229,7 +229,7 @@
     if (!e.target.closest('main')) return;
     const t = e.target.closest('[data-rv]');
     let p = e.detail && document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset.rvi && clear(x)) || e.target.closest('[data-rvi]');
-    if (!t && !p) { const box = e.target.closest('.fr,.view,.hero,figure,.book,.spread,.hang a,li'); p = box && $('[data-rvi]', box); }
+    if (!t && !p) { const box = e.target.closest('.fr,.view,.door,.hero,figure,.book,.spread,.hang a,li'), all = box ? $$('[data-rvi]', box) : []; p = all.find(clear) || all[0]; }   // 點到門板或框，就當作點現在看得見的第一張
     if (!t && !p && !e.target.closest('a,button')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (t) editText(t); else if (p) editPic(p);
@@ -240,7 +240,8 @@
     const side = e.closest('.side-on') ? 'on' : e.closest('.side-off') ? 'off' : '';   // 在首頁的另一面就先切過去
     if (side && window.NK.setMode) window.NK.setMode(side, false);
     const take = e.closest('.take[hidden]'); if (take) $(`.pick [aria-controls="${take.id}"]`).click();   // 帽子攝影機的另一支就先換過去
-    const box = e.closest('[data-view]'), other = box && !clear(e) && $('[data-view-set][aria-pressed=false]', box); if (other) other.click();   // 在另一個視角就先換過去
+    const box = e.closest('[data-view]'), mine = e.closest('[data-for]');
+    const other = box && (mine ? box.dataset.view !== mine.dataset.for : !clear(e)) && $(mine ? `[data-view-set="${mine.dataset.for}"]` : '[data-view-set][aria-pressed=false]', box); if (other) other.click();   // 在另一個視角、另一款春聯就先換過去
     setTimeout(() => { e.scrollIntoView({block: 'center'}); if (swap) { setOn(true); editPic(e, true); return; } e.classList.add('rv-at'); setTimeout(() => e.classList.remove('rv-at'), 2600); }, 450);
   };
 

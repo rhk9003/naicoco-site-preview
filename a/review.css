@@ -32,7 +32,7 @@
 #rv .e{color:#a3261b;font-weight:500;flex-basis:100%}#rv .okk{color:#2f6f67;font-weight:500}#rv .okk:empty{display:none}
 #rv img.th{width:100%;max-height:200px;object-fit:contain;background:#f2f3f5}
 /* 這一輪改好的地方，點了帶過去 */
-#rv .nw{display:grid}#rv .nw button{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;text-align:left;padding:10px 12px;line-height:1.6}#rv .nw button+button{border-top-color:#d5d8df}#rv .nw button:not(:last-child){border-bottom:0}#rv .nw small{font-size:14px;color:#5b6174}
+#rv .nw{display:grid}#rv .nw button{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;text-align:left;min-height:44px;padding:8px 12px;line-height:1.6}#rv .nw button+button{border-top-color:#d5d8df}#rv .nw button:not(:last-child){border-bottom:0}#rv .nw small{font-size:14px;color:#5b6174}
 /* 帽子攝影機的範本標示 */
 .smp{width:fit-content;max-width:100%;margin-top:22px;padding:13px 16px 14px;background:#f2f3f5;color:#1b2442;font:400 15px/1.8 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em}
 .smp i{display:table;margin-bottom:7px;padding:2px 11px;background:#a8432f;color:#fff;font-style:normal;font-weight:500;font-size:14px;line-height:1.7;letter-spacing:.08em}.smp span{display:block}
@@ -49,8 +49,9 @@ body.rv{padding-bottom:66px}body.rv [data-rv]{scroll-margin-top:70px}body.rv{--b
 body.rv-on [data-rv]{cursor:pointer;outline:1px dashed #c9604a99;outline-offset:4px}
 body.rv-on [data-rvi],body.rv-on .fr{cursor:pointer}
 body.rv-on :is(li,h1,h2,a)>img[data-rvi]{outline:1px dashed #c9604a99;outline-offset:3px}
+body.rv-on .dia img[data-rvi]{outline:2px dashed #fffc;outline-offset:-7px}   /* 春聯是紅的，虛線用白色畫在紙裡面 */
 body.rv-on :is(.book,.spread,.ev li,.sheets figure,.me2 figure){position:relative}
-body.rv-on :is(.hero,.view,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure,.eye:not(.load,.on))::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
+body.rv-on :is(.hero,.view,.four .door,.fr,.book,.spread,.ev li:has(img),.sheets figure,.me2 figure,.eye:not(.load,.on))::after{content:"換圖";position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;background:#a8432f;color:#fff;font:500 13px/1.7 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.08em;pointer-events:none}
 body.rv-on .fr::after{right:0;bottom:0}body.rv-on .ev li:has(img)::after{bottom:32px}
 @media(min-width:600px){body.rv-on .ev li:has(img)::after{bottom:auto;top:36px}}
 [data-rv].rv-c{background:#ffe08a!important;color:#191616!important;outline:2px solid #c9604a!important;outline-offset:3px}
